@@ -10,7 +10,7 @@ on:
       - main
 
 jobs:
-  build:
+  snapshot-publish:
     runs-on: ubuntu-latest
     permissions:
       contents: read
