@@ -538,8 +538,7 @@ tasks.register<GenerateTask>("openApiGenerateCLASSIFICATION") {
     description = "openapi"
 
     generatorName.set("java")
-    // TODO: revert here
-    remoteInputSpec.set("https://raw.githubusercontent.com/pagopa/p4pa-classification/refs/heads/P4ADEV-5316-remove-fiscal-code-from-findDuplicates/openapi/generated.openapi.json")
+    remoteInputSpec.set("https://raw.githubusercontent.com/pagopa/p4pa-classification/refs/heads/develop/openapi/generated.openapi.json")
     outputDir.set("$projectDir/build/generated")
     invokerPackage.set("it.gov.pagopa.pu.classification.generated")
     apiPackage.set("it.gov.pagopa.pu.classification.client.generated")
