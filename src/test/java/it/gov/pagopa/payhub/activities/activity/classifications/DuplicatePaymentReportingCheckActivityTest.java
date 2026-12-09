@@ -2,7 +2,6 @@ package it.gov.pagopa.payhub.activities.activity.classifications;
 
 import it.gov.pagopa.payhub.activities.connector.classification.ClassificationService;
 import it.gov.pagopa.payhub.activities.connector.classification.PaymentsReportingService;
-import it.gov.pagopa.payhub.activities.connector.debtposition.ReceiptService;
 import it.gov.pagopa.payhub.activities.dto.classifications.Transfer2ClassifyDTO;
 import it.gov.pagopa.payhub.activities.dto.classifications.TransferSemanticKeyDTO;
 import it.gov.pagopa.payhub.activities.service.classifications.TransferClassificationStoreService;
@@ -22,7 +21,6 @@ import uk.co.jemos.podam.api.PodamFactory;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.when;
 
@@ -97,8 +95,6 @@ class DuplicatePaymentReportingCheckActivityTest {
                 .iur(iur)
                 .build();
         Long orgId = 1L;
-
-        ReceiptNoPII receipt = podamFactory.manufacturePojo(ReceiptNoPII.class);
 
         when(classificationServiceMock.deleteDuplicates(orgId, dto.getIuv(), dto.getTransferIndex()))
                 .thenReturn(1);

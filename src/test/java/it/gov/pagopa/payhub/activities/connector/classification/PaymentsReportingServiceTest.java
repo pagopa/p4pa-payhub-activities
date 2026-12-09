@@ -128,8 +128,8 @@ class PaymentsReportingServiceTest {
                         .build())
                 .build();
 
-        Mockito.when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
-        Mockito.when(paymentsReportingClientMock.findDuplicates(organizationId, iuv, transferIndex, accessToken))
+        when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
+        when(paymentsReportingClientMock.findDuplicates(organizationId, iuv, transferIndex, accessToken))
                 .thenReturn(mockResponse);
 
         // When
@@ -156,7 +156,7 @@ class PaymentsReportingServiceTest {
 
         List<PaymentsReporting> expectedResponse = List.of(new PaymentsReporting());
 
-        Mockito.when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
+        when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
         when(paymentsReportingClientMock.findAndDeleteByOrgIdAndIufAndIngestionFlowFileIdNot(organizationId, iuf, ingestionFlowFileId, accessToken))
                 .thenReturn(expectedResponse);
 
@@ -187,7 +187,7 @@ class PaymentsReportingServiceTest {
         TransferSemanticKeyDTO tSKDTO = new TransferSemanticKeyDTO(orgId, iuv, iur, transferIndex);
 
         when(paymentsReportingClientMock.getByTransferSemanticKeyIncludedDeleted(orgId, iuv, iur, transferIndex, accessToken)).thenReturn(expectedResponse);
-        Mockito.when(authnServiceMock.getAccessToken())
+        when(authnServiceMock.getAccessToken())
                 .thenReturn(accessToken);
 
         // When
