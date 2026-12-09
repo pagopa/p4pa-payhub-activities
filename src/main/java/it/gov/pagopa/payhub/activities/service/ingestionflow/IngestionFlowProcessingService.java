@@ -73,10 +73,10 @@ public abstract class IngestionFlowProcessingService<C, R extends IngestionFlowF
                 totalRows++;
 
                 long lineNumber = totalRows;
-                Object[] rowWrapper = new Object[]{null};
+                C row = null;
                 try {
-                    C row = iterator.next();
-                    rowWrapper[0] = row;
+                    row = iterator.next();
+                    C rowWrapper = row;
                     String sequencingId = getSequencingId(row);
                     boolean foundExistingSequencingId = rowProcessingTasks.containsKey(sequencingId);
                     if (rowProcessingTasks.size() >= maxConcurrentProcessingRows || foundExistingSequencingId) {
@@ -92,13 +92,12 @@ public abstract class IngestionFlowProcessingService<C, R extends IngestionFlowF
                             Triple.of(lineNumber,
                                     row,
                                     ThreadUtils.submit(executorService,
-                                            () -> consumeRow(lineNumber, row, ingestionFlowFileResult, ingestionFlowFile),
+                                            () -> consumeRow(lineNumber, rowWrapper, ingestionFlowFileResult, ingestionFlowFile),
                                             mdcContextMap)
                             )
                     );
                 } catch (Exception e) {
-                    //noinspection unchecked
-                    handleRowProcessingException(ingestionFlowFile, errorList, e, lineNumber, (C)rowWrapper[0]);
+                    handleRowProcessingException(ingestionFlowFile, errorList, e, lineNumber, row);
                 }
             }
             processedRows += retrieveTasksResults(rowProcessingTasks, ingestionFlowFile, errorList);
