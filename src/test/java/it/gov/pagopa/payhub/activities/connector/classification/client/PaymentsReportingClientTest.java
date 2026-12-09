@@ -110,23 +110,22 @@ class PaymentsReportingClientTest {
         Long organizationId = 1L;
         String iuv = "IUV_TEST";
         int transferIndex = 2;
-        String orgFiscalCode = "FISCAL_CODE_123";
         String accessToken = "accessToken";
 
         CollectionModelPaymentsReporting expectedResponse = new CollectionModelPaymentsReporting();
 
         when(classificationApisHolderMock.getPaymentsReportingSearchApi(accessToken))
                 .thenReturn(paymentsReportingSearchControllerApiMock);
-        when(paymentsReportingSearchControllerApiMock.crudPaymentsReportingFindDuplicates(organizationId, iuv, transferIndex, orgFiscalCode))
+        when(paymentsReportingSearchControllerApiMock.crudPaymentsReportingFindDuplicates(organizationId, iuv, transferIndex))
                 .thenReturn(expectedResponse);
 
         // When
-        CollectionModelPaymentsReporting result = paymentsReportingClient.findDuplicates(organizationId, iuv, transferIndex, orgFiscalCode, accessToken);
+        CollectionModelPaymentsReporting result = paymentsReportingClient.findDuplicates(organizationId, iuv, transferIndex, accessToken);
 
         // Then
         assertEquals(expectedResponse, result);
         verify(classificationApisHolderMock, times(1)).getPaymentsReportingSearchApi(accessToken);
-        verify(paymentsReportingSearchControllerApiMock, times(1)).crudPaymentsReportingFindDuplicates(organizationId, iuv, transferIndex, orgFiscalCode);
+        verify(paymentsReportingSearchControllerApiMock, times(1)).crudPaymentsReportingFindDuplicates(organizationId, iuv, transferIndex);
     }
 
     @Test

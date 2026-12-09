@@ -37,8 +37,6 @@ class DuplicatePaymentReportingCheckActivityTest {
     @Mock
     private PaymentsReportingService paymentsReportingServiceMock;
     @Mock
-    private ReceiptService receiptServiceMock;
-    @Mock
     private TransferClassificationStoreService transferClassificationStoreServiceMock;
 
     private final PodamFactory podamFactory = TestUtils.getPodamFactory();
@@ -48,7 +46,6 @@ class DuplicatePaymentReportingCheckActivityTest {
         Mockito.verifyNoMoreInteractions(
                 classificationServiceMock,
                 paymentsReportingServiceMock,
-                receiptServiceMock,
                 transferClassificationStoreServiceMock
         );
     }
@@ -59,9 +56,6 @@ class DuplicatePaymentReportingCheckActivityTest {
         String iur = "IUR";
         Transfer2ClassifyDTO dto = Transfer2ClassifyDTO.builder().iuv(iuv).transferIndex(1).iur(iur).build();
         Long orgId = 1L;
-
-        ReceiptNoPII receipt = podamFactory.manufacturePojo(ReceiptNoPII.class);
-        when(receiptServiceMock.getByPaymentReceiptId(dto.getIur())).thenReturn(receipt);
 
         when(classificationServiceMock.deleteDuplicates(orgId, dto.getIuv(), dto.getTransferIndex()))
                 .thenReturn(1);
@@ -82,7 +76,7 @@ class DuplicatePaymentReportingCheckActivityTest {
         TransferSemanticKeyDTO transferSemanticKeyDTO2 = TransferSemanticKeyDTO.builder()
                 .orgId(orgId).iuv(iuv).iur("IUR2").transferIndex(1).build();
 
-        when(paymentsReportingServiceMock.findDuplicates(orgId, dto.getIuv(), dto.getTransferIndex(), receipt.getOrgFiscalCode()))
+        when(paymentsReportingServiceMock.findDuplicates(orgId, dto.getIuv(), dto.getTransferIndex()))
                 .thenReturn(List.of(paymentsReporting1, paymentsReporting2));
 
         doReturn(1).when(transferClassificationStoreServiceMock)
@@ -105,7 +99,6 @@ class DuplicatePaymentReportingCheckActivityTest {
         Long orgId = 1L;
 
         ReceiptNoPII receipt = podamFactory.manufacturePojo(ReceiptNoPII.class);
-        when(receiptServiceMock.getByPaymentReceiptId(anyString())).thenReturn(receipt);
 
         when(classificationServiceMock.deleteDuplicates(orgId, dto.getIuv(), dto.getTransferIndex()))
                 .thenReturn(1);
@@ -114,7 +107,7 @@ class DuplicatePaymentReportingCheckActivityTest {
         PaymentsReporting paymentsReporting2 = podamFactory.manufacturePojo(PaymentsReporting.class);
         paymentsReporting1.setIur(iur);
         paymentsReporting2.setIur(iur);
-        when(paymentsReportingServiceMock.findDuplicates(orgId, dto.getIuv(), dto.getTransferIndex(), receipt.getOrgFiscalCode()))
+        when(paymentsReportingServiceMock.findDuplicates(orgId, dto.getIuv(), dto.getTransferIndex()))
                 .thenReturn(List.of(paymentsReporting1, paymentsReporting2));
 
         assertDoesNotThrow(() -> duplicatePaymentReportingCheckActivity.duplicatePaymentsCheck(orgId, dto));
