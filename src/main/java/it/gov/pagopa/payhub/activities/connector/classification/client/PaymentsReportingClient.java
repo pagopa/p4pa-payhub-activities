@@ -35,9 +35,9 @@ public class PaymentsReportingClient {
                     .crudPaymentsReportingFindByTransferSemanticKey(orgId, iuv, iur, transferIndex);
     }
 
-    public CollectionModelPaymentsReporting findDuplicates(Long organizationId, String iuv, int transferIndex, String orgFiscalCode, String accessToken) {
+    public CollectionModelPaymentsReporting findDuplicates(Long organizationId, String iuv, int transferIndex, String accessToken) {
         return classificationApisHolder.getPaymentsReportingSearchApi(accessToken)
-            .crudPaymentsReportingFindDuplicates(organizationId, iuv, transferIndex, orgFiscalCode);
+            .crudPaymentsReportingFindDuplicates(organizationId, iuv, transferIndex);
     }
 
     public List<PaymentsReporting> findAndDeleteByOrgIdAndIufAndIngestionFlowFileIdNot(Long organizationId, String iuf, Long ingestionFlowFileId, String accessToken){

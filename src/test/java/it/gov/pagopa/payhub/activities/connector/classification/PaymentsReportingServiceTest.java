@@ -115,7 +115,6 @@ class PaymentsReportingServiceTest {
         Long organizationId = 1L;
         String iuv = "IUV_SEARCH";
         int transferIndex = 1;
-        String orgFiscalCode = "fiscalCode";
         String accessToken = "accessToken";
 
         PaymentsReporting pr2 = new PaymentsReporting();
@@ -129,12 +128,12 @@ class PaymentsReportingServiceTest {
                         .build())
                 .build();
 
-        Mockito.when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
-        Mockito.when(paymentsReportingClientMock.findDuplicates(organizationId, iuv, transferIndex, orgFiscalCode, accessToken))
+        when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
+        when(paymentsReportingClientMock.findDuplicates(organizationId, iuv, transferIndex, accessToken))
                 .thenReturn(mockResponse);
 
         // When
-        List<PaymentsReporting> result = paymentsReportingService.findDuplicates(organizationId, iuv, transferIndex, orgFiscalCode);
+        List<PaymentsReporting> result = paymentsReportingService.findDuplicates(organizationId, iuv, transferIndex);
 
         // Then
         assertNotNull(result);
@@ -143,7 +142,7 @@ class PaymentsReportingServiceTest {
         assertEquals("A_IUV", result.get(0).getIuv());
         assertEquals("Z_IUV", result.get(1).getIuv());
 
-        verify(paymentsReportingClientMock, times(1)).findDuplicates(organizationId, iuv, transferIndex, orgFiscalCode, accessToken);
+        verify(paymentsReportingClientMock, times(1)).findDuplicates(organizationId, iuv, transferIndex, accessToken);
         verify(authnServiceMock, times(1)).getAccessToken();
     }
 
@@ -157,7 +156,7 @@ class PaymentsReportingServiceTest {
 
         List<PaymentsReporting> expectedResponse = List.of(new PaymentsReporting());
 
-        Mockito.when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
+        when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
         when(paymentsReportingClientMock.findAndDeleteByOrgIdAndIufAndIngestionFlowFileIdNot(organizationId, iuf, ingestionFlowFileId, accessToken))
                 .thenReturn(expectedResponse);
 
@@ -188,7 +187,7 @@ class PaymentsReportingServiceTest {
         TransferSemanticKeyDTO tSKDTO = new TransferSemanticKeyDTO(orgId, iuv, iur, transferIndex);
 
         when(paymentsReportingClientMock.getByTransferSemanticKeyIncludedDeleted(orgId, iuv, iur, transferIndex, accessToken)).thenReturn(expectedResponse);
-        Mockito.when(authnServiceMock.getAccessToken())
+        when(authnServiceMock.getAccessToken())
                 .thenReturn(accessToken);
 
         // When
