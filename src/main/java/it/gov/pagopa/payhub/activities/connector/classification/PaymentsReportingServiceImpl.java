@@ -46,8 +46,8 @@ public class PaymentsReportingServiceImpl implements PaymentsReportingService {
     }
 
     @Override
-    public List<PaymentsReporting> findDuplicates(Long organizationId, String iuv, int transferIndex, String orgFiscalCode) {
-        CollectionModelPaymentsReporting collectionModelPaymentsReporting = paymentsReportingClient.findDuplicates(organizationId, iuv, transferIndex, orgFiscalCode, authnService.getAccessToken());
+    public List<PaymentsReporting> findDuplicates(Long organizationId, String iuv, int transferIndex) {
+        CollectionModelPaymentsReporting collectionModelPaymentsReporting = paymentsReportingClient.findDuplicates(organizationId, iuv, transferIndex, authnService.getAccessToken());
         return collectionModelPaymentsReporting.getEmbedded().getPaymentsReportings()
             .stream()
             .sorted(Comparator.comparing(PaymentsReporting::getIuv))
