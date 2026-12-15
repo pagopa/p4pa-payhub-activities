@@ -60,7 +60,6 @@ repositories {
 apply(plugin = "maven-publish")
 
 val commonsCompressVersion = "1.28.0"
-val commonsLang3Version = "3.22.0"
 val commonsTextVersion = "1.15.0"
 val activationVersion = "2.1.4"
 val jaxbVersion = "4.0.10"
@@ -94,7 +93,6 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-micrometer-tracing")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jackson2DataTypeVersion")
     implementation("org.apache.commons:commons-compress:$commonsCompressVersion")
-    implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
     implementation("org.apache.commons:commons-text:$commonsTextVersion")
     implementation("commons-beanutils:commons-beanutils:$commonsBeanUtilsVersion")
     implementation("org.mapstruct:mapstruct:$mapStructVersion")
