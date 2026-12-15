@@ -7,15 +7,15 @@ import org.springframework.boot.gradle.tasks.bundling.BootJar
 
 plugins {
     java
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
-    id("org.sonarqube") version "7.5.0.8588"
+    id("org.sonarqube") version "7.6.0.18749"
     `java-library`
     `maven-publish`
     jacoco
     id("com.intershop.gradle.jaxb") version "9.0.0"
-    id("org.openapi.generator") version "7.27.0"
-    id("com.github.jk1.dependency-license-report") version "3.1.5"
+    id("org.openapi.generator") version "7.28.0"
+    id("com.github.jk1.dependency-license-report") version "3.1.6"
 }
 
 group = "it.gov.pagopa.payhub"
@@ -60,28 +60,28 @@ repositories {
 apply(plugin = "maven-publish")
 
 val commonsCompressVersion = "1.28.0"
-val commonsLang3Version = "3.21.0"
+val commonsLang3Version = "3.22.0"
 val commonsTextVersion = "1.15.0"
 val activationVersion = "2.1.4"
-val jaxbVersion = "4.0.9"
-val jaxbApiVersion = "4.0.5"
+val jaxbVersion = "4.0.10"
+val jaxbApiVersion = "4.0.6"
 val jsoupVersion = "1.24.1"
 val openApiToolsVersion = "0.2.13"
-val temporalVersion = "1.40.0"
-val protobufJavaVersion = "4.36.2"
-val grpcBomVersion = "1.85.1"
+val temporalVersion = "1.42.0"
+val protobufJavaVersion = "4.37.0"
+val grpcBomVersion = "1.86.0"
 val guavaVersion = "33.8.0-jre"
 val openCsvVersion = "5.12.0"
 val mapStructVersion = "1.6.3"
 val podamVersion = "8.0.2.RELEASE"
-val httpClientVersion = "5.6.5"
-val httpCoreVersion = "5.4.4"
+val httpClientVersion = "5.6.6"
+val httpCoreVersion = "5.5.1"
 val commonsBeanUtilsVersion = "1.11.0"
-val apachePoiVersion = "6.0.0"
+val apachePoiVersion = "6.0.1"
 val apachePoiOoxmlSchemaVersion = "4.1.2"
 val jaxbXewPluginVersion = "2.1"
 val jaxbPluginVersion = "4.0.16"
-val jackson2DataTypeVersion = "2.22.4"
+val jackson2DataTypeVersion = "2.23.1"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -135,7 +135,7 @@ dependencies {
     runtimeOnly("org.glassfish.jaxb:jaxb-runtime:$jaxbVersion")
 
     // CVE Security dependencies// CVE Security dependencies
-    implementation("com.fasterxml.jackson.core:jackson-databind:${jackson2DatabindVersion}")
+    implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
 
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
