@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.service.debtposition.custom.fine;
 import it.gov.pagopa.payhub.activities.connector.debtposition.InstallmentService;
 import it.gov.pagopa.payhub.activities.dto.debtposition.HandleFineDebtPositionResult;
 import it.gov.pagopa.payhub.activities.dto.debtposition.syncwfconfig.FineWfExecutionConfig;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.util.Constants;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PaymentOptionType;
@@ -68,9 +68,9 @@ public class DebtPositionFineNotificationDateProcessor {
     }
 
     private boolean processDueDate(InstallmentDTO installment, long days2add) {
-        LocalDate nextDueDate = Objects.requireNonNull(installment.getNotificationDate()).plusDays(days2add).atZoneSameInstant(Utilities.ZONEID).toLocalDate();
+        LocalDate nextDueDate = Objects.requireNonNull(installment.getNotificationDate()).plusDays(days2add).atZoneSameInstant(Constants.ZONEID).toLocalDate();
         if (!nextDueDate.equals(installment.getDueDate())) {
-            installment.setDueDate(ObjectUtils.max(nextDueDate, LocalDate.now(Utilities.ZONEID)));
+            installment.setDueDate(ObjectUtils.max(nextDueDate, LocalDate.now(Constants.ZONEID)));
 
             log.info("Updating installment with id: {} to new dueDate: {} ", installment.getInstallmentId(), installment.getDueDate());
             installmentService.updateDueDate(installment.getInstallmentId(), installment.getDueDate());

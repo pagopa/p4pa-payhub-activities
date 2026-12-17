@@ -59,7 +59,6 @@ repositories {
 
 apply(plugin = "maven-publish")
 
-val commonsCompressVersion = "1.28.0"
 val commonsTextVersion = "1.15.0"
 val activationVersion = "2.1.4"
 val jaxbVersion = "4.0.10"
@@ -75,15 +74,10 @@ val mapStructVersion = "1.6.3"
 val podamVersion = "8.0.2.RELEASE"
 val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
-val commonsBeanUtilsVersion = "1.11.0"
 val apachePoiVersion = "6.0.1"
 val apachePoiOoxmlSchemaVersion = "4.1.2"
 val jaxbXewPluginVersion = "2.1"
 val jaxbPluginVersion = "4.0.16"
-val jackson2DataTypeVersion = "2.23.1"
-
-// CVE Security dependencies
-val jackson2DatabindVersion = "2.22.3"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -91,10 +85,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-aspectj")
     implementation("org.springframework.boot:spring-boot-micrometer-tracing")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jackson2DataTypeVersion")
-    implementation("org.apache.commons:commons-compress:$commonsCompressVersion")
     implementation("org.apache.commons:commons-text:$commonsTextVersion")
-    implementation("commons-beanutils:commons-beanutils:$commonsBeanUtilsVersion")
     implementation("org.mapstruct:mapstruct:$mapStructVersion")
     implementation("org.apache.httpcomponents.client5:httpclient5:$httpClientVersion")
     implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
@@ -123,7 +114,6 @@ dependencies {
     implementation("org.apache.poi:poi-ooxml:$apachePoiVersion")
     implementation("org.apache.poi:poi-ooxml-schemas:$apachePoiOoxmlSchemaVersion")
 
-
     //jaxb
     implementation("com.sun.xml.bind:jaxb-xjc:$jaxbVersion")
     implementation("com.sun.xml.bind:jaxb-jxc:$jaxbVersion")
@@ -131,9 +121,6 @@ dependencies {
     implementation("jakarta.xml.bind:jakarta.xml.bind-api:$jaxbApiVersion")
     implementation("jakarta.activation:jakarta.activation-api:$activationVersion")
     runtimeOnly("org.glassfish.jaxb:jaxb-runtime:$jaxbVersion")
-
-    // CVE Security dependencies// CVE Security dependencies
-    implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
 
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")

@@ -29,7 +29,7 @@ public class TestUtils {
     }
 
     public static void clearDefaultTimezone() {
-        TimeZone.setDefault(Utilities.DEFAULT_TIMEZONE);
+        TimeZone.setDefault(Constants.DEFAULT_TIMEZONE);
     }
 
     public static final ZoneId ZONEID = ZoneId.of("Europe/Rome");

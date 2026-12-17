@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.service.debtposition.custom.fine;
 import it.gov.pagopa.payhub.activities.connector.debtposition.InstallmentService;
 import it.gov.pagopa.payhub.activities.dto.debtposition.HandleFineDebtPositionResult;
 import it.gov.pagopa.payhub.activities.dto.debtposition.syncwfconfig.FineWfExecutionConfig;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.util.Constants;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PaymentOptionDTO;
@@ -48,7 +48,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         installmentDTO1.setNotificationDate(OffsetDateTime.now().minusDays(2));
 
         // Set the current dueDate to match expected reduction logic (notificationDate + 5 days)
-        installmentDTO1.setDueDate(Objects.requireNonNull(installmentDTO1.getNotificationDate()).plusDays(5).atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        installmentDTO1.setDueDate(Objects.requireNonNull(installmentDTO1.getNotificationDate()).plusDays(5).atZoneSameInstant(Constants.ZONEID).toLocalDate());
         paymentOptionDTO1.setInstallments(List.of(installmentDTO1));
 
         // Create a PaymentOption of type SINGLE_INSTALLMENT
@@ -57,7 +57,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         installmentDTO2.setNotificationDate(OffsetDateTime.now().minusDays(2));
 
         // Set dueDate to match expiration logic (notificationDate + 60 days)
-        installmentDTO2.setDueDate(Objects.requireNonNull(installmentDTO2.getNotificationDate()).plusDays(60).atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        installmentDTO2.setDueDate(Objects.requireNonNull(installmentDTO2.getNotificationDate()).plusDays(60).atZoneSameInstant(Constants.ZONEID).toLocalDate());
 
         paymentOptionDTO2.setInstallments(List.of(installmentDTO2));
         paymentOptionDTO2.setPaymentOptionType(PaymentOptionType.SINGLE_INSTALLMENT);
@@ -71,7 +71,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         HandleFineDebtPositionResult result = processor.processNotificationDate(debtPositionDTO, fineWfExecutionConfig);
 
         // Then
-        assertEquals(installmentDTO1.getDueDate(), result.getReductionEndDate().atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        assertEquals(installmentDTO1.getDueDate(), result.getReductionEndDate().atZoneSameInstant(Constants.ZONEID).toLocalDate());
         assertFalse(result.isNotified());
     }
 
@@ -87,7 +87,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         installmentDTO1.setNotificationDate(OffsetDateTime.now().minusDays(2));
 
         // Set the current dueDate to match expected reduction logic (notificationDate + 5 days)
-        installmentDTO1.setDueDate(Objects.requireNonNull(installmentDTO1.getNotificationDate()).plusDays(5).atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        installmentDTO1.setDueDate(Objects.requireNonNull(installmentDTO1.getNotificationDate()).plusDays(5).atZoneSameInstant(Constants.ZONEID).toLocalDate());
         paymentOptionDTO1.setInstallments(List.of(installmentDTO1));
 
         // Create a PaymentOption of type SINGLE_INSTALLMENT
@@ -96,7 +96,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         installmentDTO2.setNotificationDate(OffsetDateTime.now().minusDays(2));
 
         // Due date is different (40 days ago → should trigger update)
-        installmentDTO2.setDueDate(Objects.requireNonNull(installmentDTO2.getNotificationDate()).plusDays(40).atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        installmentDTO2.setDueDate(Objects.requireNonNull(installmentDTO2.getNotificationDate()).plusDays(40).atZoneSameInstant(Constants.ZONEID).toLocalDate());
 
         paymentOptionDTO2.setInstallments(List.of(installmentDTO2));
         paymentOptionDTO2.setPaymentOptionType(PaymentOptionType.SINGLE_INSTALLMENT);
@@ -110,7 +110,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         HandleFineDebtPositionResult result = processor.processNotificationDate(debtPositionDTO, fineWfExecutionConfig);
 
         // Then
-        assertEquals(installmentDTO1.getDueDate(), result.getReductionEndDate().atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        assertEquals(installmentDTO1.getDueDate(), result.getReductionEndDate().atZoneSameInstant(Constants.ZONEID).toLocalDate());
         assertTrue(result.isNotified());
         verify(installmentServiceMock).updateDueDate(installmentDTO2.getInstallmentId(), installmentDTO2.getDueDate());
     }
@@ -127,7 +127,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         installmentDTO1.setNotificationDate(OffsetDateTime.now().minusDays(2));
 
         // Due date is different (2 days ago → should trigger update)
-        installmentDTO1.setDueDate(Objects.requireNonNull(installmentDTO1.getNotificationDate()).plusDays(2).atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        installmentDTO1.setDueDate(Objects.requireNonNull(installmentDTO1.getNotificationDate()).plusDays(2).atZoneSameInstant(Constants.ZONEID).toLocalDate());
         paymentOptionDTO1.setInstallments(List.of(installmentDTO1));
 
         // Create a PaymentOption of type SINGLE_INSTALLMENT
@@ -136,7 +136,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         installmentDTO2.setNotificationDate(OffsetDateTime.now().minusDays(2));
 
         // Set dueDate to match expiration logic (notificationDate + 60 days)
-        installmentDTO2.setDueDate(Objects.requireNonNull(installmentDTO2.getNotificationDate()).plusDays(60).atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        installmentDTO2.setDueDate(Objects.requireNonNull(installmentDTO2.getNotificationDate()).plusDays(60).atZoneSameInstant(Constants.ZONEID).toLocalDate());
 
         paymentOptionDTO2.setInstallments(List.of(installmentDTO2));
         paymentOptionDTO2.setPaymentOptionType(PaymentOptionType.SINGLE_INSTALLMENT);
@@ -151,7 +151,7 @@ class DebtPositionFineNotificationDateProcessorTest {
         HandleFineDebtPositionResult result = processor.processNotificationDate(debtPositionDTO, fineWfExecutionConfig);
 
         // Then
-        assertEquals(installmentDTO1.getDueDate(), result.getReductionEndDate().atZoneSameInstant(Utilities.ZONEID).toLocalDate());
+        assertEquals(installmentDTO1.getDueDate(), result.getReductionEndDate().atZoneSameInstant(Constants.ZONEID).toLocalDate());
         assertTrue(result.isNotified());
         verify(installmentServiceMock).updateDueDate(installmentDTO1.getInstallmentId(), installmentDTO1.getDueDate());
     }

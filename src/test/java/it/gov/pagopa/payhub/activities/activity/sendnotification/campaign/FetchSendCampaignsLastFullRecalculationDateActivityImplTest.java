@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.activity.sendnotification.campaign;
 
 import it.gov.pagopa.payhub.activities.connector.sendnotification.CampaignService;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.util.Constants;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,7 +36,7 @@ class FetchSendCampaignsLastFullRecalculationDateActivityImplTest {
     @Test
     void givenFullRecalculationDateWhenFetchSendCampaignsLastFullRecalculationDateThenReturnLatestFullRecalculationDate() {
         //GIVEN
-        OffsetDateTime expectedLatestFullRecalculationDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime expectedLatestFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
         when(campaignServiceMock.findLatestFullRecalculationDate()).thenReturn(expectedLatestFullRecalculationDate);
         //WHEN
         java.time.OffsetDateTime actualLatestFullRecalculationDate  = fetchSendCampaignsLastFullRecalculationDateActivity.fetchSendCampaignsLastFullRecalculationDate();
@@ -48,7 +48,7 @@ class FetchSendCampaignsLastFullRecalculationDateActivityImplTest {
     @Test
     void givenNoFullRecalculationDateWhenFetchSendCampaignsLastFullRecalculationDateThenReturnFirstCampaignStartDate() {
         //GIVEN
-        OffsetDateTime expectedFirstCampaignStartDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime expectedFirstCampaignStartDate = OffsetDateTime.now(Constants.ZONEID);
         when(campaignServiceMock.findLatestFullRecalculationDate()).thenReturn(null);
         when(campaignServiceMock.findFirstCampaignStartDate()).thenReturn(expectedFirstCampaignStartDate);
         //WHEN

@@ -16,15 +16,12 @@ import java.text.DecimalFormatSymbols;
 import java.time.*;
 import java.util.GregorianCalendar;
 import java.util.Locale;
-import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Utilities {
     private Utilities(){}
 
-    public static final ZoneId ZONEID = ZoneId.of("Europe/Rome");
-    public static final TimeZone DEFAULT_TIMEZONE = TimeZone.getTimeZone(ZONEID);
     public static final String INSTALLMENT_REMITTANCE_INFORMATION_PLACEHOLDER = "Pagamento on-the-fly";
 
     public static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$");
@@ -112,21 +109,21 @@ public class Utilities {
             return null;
         }
         return xmlGregorianCalendar.toGregorianCalendar().toZonedDateTime().toOffsetDateTime()
-            .withOffsetSameInstant(ZONEID.getRules().getOffset(Instant.now()));
+            .withOffsetSameInstant(Constants.ZONEID.getRules().getOffset(Instant.now()));
     }
 
     public static OffsetDateTime toOffsetDateTime(LocalDateTime localDateTime) {
         if (localDateTime == null) {
             return null;
         }
-        return localDateTime.atZone(ZONEID).toOffsetDateTime();
+        return localDateTime.atZone(Constants.ZONEID).toOffsetDateTime();
     }
 
     public static OffsetDateTime toOffsetDateTimeStartOfTheDay(LocalDate localDate) {
         if (localDate == null) {
             return null;
         }
-        return localDate.atStartOfDay(ZONEID).toOffsetDateTime();
+        return localDate.atStartOfDay(Constants.ZONEID).toOffsetDateTime();
     }
 
     public static OffsetDateTime toOffsetDateTimeEndOfTheDay(LocalDate localDate) {
@@ -134,7 +131,7 @@ public class Utilities {
             return null;
         }
         LocalDateTime endOfDay = LocalDateTime.of(localDate, LocalTime.MAX.truncatedTo(java.time.temporal.ChronoUnit.MILLIS));
-        return endOfDay.atZone(ZONEID).toOffsetDateTime();
+        return endOfDay.atZone(Constants.ZONEID).toOffsetDateTime();
     }
 
     /** It will convert a {@link LocalDateIntervalFilter} into an {@link OffsetDateTimeIntervalFilter} configured from the start of the <i>from</i> day to the end of the <i>to</i> day */
