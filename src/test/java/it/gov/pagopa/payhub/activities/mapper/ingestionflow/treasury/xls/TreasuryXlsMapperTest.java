@@ -1,8 +1,8 @@
 package it.gov.pagopa.payhub.activities.mapper.ingestionflow.treasury.xls;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.treasury.xls.TreasuryXlsIngestionFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
-import it.gov.pagopa.payhub.activities.util.TreasuryUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TreasuryUtils;
 import it.gov.pagopa.pu.classification.dto.generated.Treasury;
 import it.gov.pagopa.pu.classification.dto.generated.TreasuryOrigin;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
@@ -15,7 +15,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 
 import static it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.TreasuryVersionBaseHandlerService.ORG_BT_CODE_DEFAULT;
 import static it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.TreasuryVersionBaseHandlerService.ORG_ISTAT_CODE_DEFAULT;
-import static it.gov.pagopa.payhub.activities.util.TestUtils.LOCAL_DATE_2024;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.LOCAL_DATE_2024;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)

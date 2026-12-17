@@ -7,7 +7,7 @@ import it.gov.pagopa.pu.classification.dto.generated.PersonEntityType;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
 import org.springframework.stereotype.Service;
 
-import static it.gov.pagopa.payhub.activities.util.Utilities.bigDecimalEuroToLongCentsAmount;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.bigDecimalEuroToLongCentsAmount;
 
 @Service
 public class PaymentNotificationMapper {

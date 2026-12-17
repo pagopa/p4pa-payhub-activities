@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
-import static it.gov.pagopa.payhub.activities.util.Utilities.*;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.*;
 
 @Service
 @Lazy

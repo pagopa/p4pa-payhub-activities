@@ -26,9 +26,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-import static it.gov.pagopa.payhub.activities.util.faker.DebtPositionFaker.buildDebtPositionDTO;
-import static it.gov.pagopa.payhub.activities.util.faker.IngestionFlowFileFaker.buildIngestionFlowFile;
-import static it.gov.pagopa.payhub.activities.util.faker.InstallmentFaker.buildIUVInstallmentsExportFlowFileDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.DebtPositionFaker.buildDebtPositionDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.IngestionFlowFileFaker.buildIngestionFlowFile;
+import static it.gov.pagopa.payhub.activities.utils.faker.InstallmentFaker.buildIUVInstallmentsExportFlowFileDTO;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;

@@ -9,7 +9,7 @@ import static org.mockito.Mockito.when;
 
 import it.gov.pagopa.payhub.activities.connector.auth.AuthnService;
 import it.gov.pagopa.payhub.activities.connector.debtposition.client.InstallmentClient;
-import it.gov.pagopa.payhub.activities.util.DebtPositionUtilities;
+import it.gov.pagopa.payhub.activities.utils.DebtPositionUtilities;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionOrigin;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentNoPII;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentStatus;

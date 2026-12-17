@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.performancelogger;
 
-import it.gov.pagopa.payhub.activities.util.MemoryAppender;
-import it.gov.pagopa.payhub.activities.util.UtilitiesTest;
+import it.gov.pagopa.payhub.activities.utils.MemoryAppender;
+import it.gov.pagopa.payhub.activities.utils.UtilitiesTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

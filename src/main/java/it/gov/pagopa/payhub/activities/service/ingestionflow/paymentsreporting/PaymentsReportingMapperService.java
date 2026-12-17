@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow.paymentsreporting;
 
 import it.gov.digitpa.schemas._2011.pagamenti.FlussoRiversamento;
 import it.gov.pagopa.payhub.activities.dto.classifications.PaymentsReportingTransferDTO;
-import it.gov.pagopa.payhub.activities.util.Constants;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentsReporting;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
 import org.springframework.context.annotation.Lazy;

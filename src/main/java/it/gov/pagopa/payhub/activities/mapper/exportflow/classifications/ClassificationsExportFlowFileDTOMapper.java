@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.mapper.exportflow.classifications;
 
 import it.gov.pagopa.payhub.activities.dto.exportflow.classifications.ClassificationsExportFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.pu.classification.dto.generated.ClassificationViewDTO;
 import it.gov.pagopa.pu.classification.dto.generated.PersonDTO;
 import it.gov.pagopa.pu.classification.dto.generated.TreasuryOrigin;

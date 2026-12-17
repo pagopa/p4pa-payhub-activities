@@ -1,8 +1,8 @@
 package it.gov.pagopa.payhub.activities.mapper.ingestionflow.receipt;
 
-import it.gov.pagopa.payhub.activities.util.TestUtils;
-import it.gov.pagopa.payhub.activities.util.faker.OrganizationFaker;
-import it.gov.pagopa.payhub.activities.util.faker.PaymentsReportingFaker;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.faker.OrganizationFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.PaymentsReportingFaker;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentsReporting;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDebtorDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptWithAdditionalNodeDataDTO;

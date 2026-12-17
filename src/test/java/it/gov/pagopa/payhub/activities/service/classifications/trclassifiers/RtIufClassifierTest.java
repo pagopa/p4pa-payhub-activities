@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.service.classifications.trclassifiers;
 
-import it.gov.pagopa.payhub.activities.util.faker.PaymentsReportingFaker;
-import it.gov.pagopa.payhub.activities.util.faker.TransferFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.PaymentsReportingFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.TransferFaker;
 import it.gov.pagopa.pu.classification.dto.generated.ClassificationsEnum;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentsReporting;
 import it.gov.pagopa.pu.debtpositions.dto.generated.Transfer;

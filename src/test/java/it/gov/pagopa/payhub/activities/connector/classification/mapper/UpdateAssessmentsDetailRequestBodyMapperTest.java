@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.connector.classification.mapper;
 
-import it.gov.pagopa.payhub.activities.util.TestUtils;
-import it.gov.pagopa.payhub.activities.util.faker.AssessmentsDetailFaker;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.faker.AssessmentsDetailFaker;
 import it.gov.pagopa.pu.classification.dto.generated.AssessmentsDetail;
 import it.gov.pagopa.pu.classification.dto.generated.AssessmentsDetailRequestBody;
 import org.junit.jupiter.api.Assertions;

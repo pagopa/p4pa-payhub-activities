@@ -2,8 +2,8 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow;
 
 import it.gov.pagopa.payhub.activities.service.files.FileValidatorService;
 import it.gov.pagopa.payhub.activities.service.files.ZipFileService;
-import it.gov.pagopa.payhub.activities.util.AESUtils;
-import it.gov.pagopa.payhub.activities.util.FileShareUtils;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.FileShareUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;

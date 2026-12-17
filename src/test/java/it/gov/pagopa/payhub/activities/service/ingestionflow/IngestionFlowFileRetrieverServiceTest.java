@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow;
 import it.gov.pagopa.payhub.activities.exception.ingestionflow.InvalidIngestionFileException;
 import it.gov.pagopa.payhub.activities.service.files.FileValidatorService;
 import it.gov.pagopa.payhub.activities.service.files.ZipFileService;
-import it.gov.pagopa.payhub.activities.util.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

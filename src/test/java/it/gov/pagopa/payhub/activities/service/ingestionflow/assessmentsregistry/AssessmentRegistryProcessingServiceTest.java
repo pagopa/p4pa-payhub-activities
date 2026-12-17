@@ -26,7 +26,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
-import static it.gov.pagopa.payhub.activities.util.faker.AssessmentsRegistryFaker.buildAssessmentsRegistry;
+import static it.gov.pagopa.payhub.activities.utils.faker.AssessmentsRegistryFaker.buildAssessmentsRegistry;
 
 @ExtendWith(MockitoExtension.class)
 class AssessmentRegistryProcessingServiceTest extends BaseIngestionFlowProcessingServiceTest<AssessmentsRegistryIngestionFlowFileDTO, AssessmentsRegistryIngestionFlowFileResult, AssessmentsRegistryErrorDTO> {

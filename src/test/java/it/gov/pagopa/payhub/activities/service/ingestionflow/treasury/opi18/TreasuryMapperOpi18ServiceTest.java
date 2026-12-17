@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.opi18;
 
 import it.gov.pagopa.payhub.activities.enums.TreasuryOperationEnum;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import it.gov.pagopa.payhub.activities.xsd.treasury.opi18.FlussoGiornaleDiCassa;
 import it.gov.pagopa.payhub.activities.xsd.treasury.opi18.InformazioniContoEvidenza;
 import it.gov.pagopa.payhub.activities.xsd.treasury.opi18.TestataMessaggio;

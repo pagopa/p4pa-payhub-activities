@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.service.ingestionflow.debtposition;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.debtposition.InstallmentIngestionFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.Constants;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PaymentOptionType;
 
 import java.time.LocalDateTime;

@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.opi18;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.treasury.TreasuryErrorDTO;
 import it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.TreasuryValidatorService;
-import it.gov.pagopa.payhub.activities.util.TreasuryUtils;
+import it.gov.pagopa.payhub.activities.utils.TreasuryUtils;
 import it.gov.pagopa.payhub.activities.xsd.treasury.opi18.FlussoGiornaleDiCassa;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;

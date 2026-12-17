@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.service.email;
 
 import it.gov.pagopa.payhub.activities.dto.email.EmailDTO;
 import it.gov.pagopa.payhub.activities.dto.email.FileResourceDTO;
-import it.gov.pagopa.payhub.activities.util.faker.EmailDTOFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.EmailDTOFaker;
 import jakarta.mail.BodyPart;
 import jakarta.mail.MessagingException;
 import jakarta.mail.Session;

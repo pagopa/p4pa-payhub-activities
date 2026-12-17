@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.service.debtposition.custom.fine;
 import it.gov.pagopa.payhub.activities.connector.debtposition.InstallmentService;
 import it.gov.pagopa.payhub.activities.dto.debtposition.HandleFineDebtPositionResult;
 import it.gov.pagopa.payhub.activities.dto.debtposition.syncwfconfig.FineWfExecutionConfig;
-import it.gov.pagopa.payhub.activities.util.Constants;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PaymentOptionType;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.Objects;
 
-import static it.gov.pagopa.payhub.activities.util.Utilities.toOffsetDateTimeEndOfTheDay;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.toOffsetDateTimeEndOfTheDay;
 
 @Lazy
 @Slf4j

@@ -14,10 +14,10 @@ import it.gov.pagopa.payhub.activities.dto.classifications.TransferSemanticKeyDT
 import it.gov.pagopa.payhub.activities.dto.treasury.TreasuryIuf;
 import it.gov.pagopa.payhub.activities.service.classifications.TransferClassificationService;
 import it.gov.pagopa.payhub.activities.service.classifications.TransferClassificationStoreService;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
-import it.gov.pagopa.payhub.activities.util.faker.PaymentsReportingFaker;
-import it.gov.pagopa.payhub.activities.util.faker.TransferFaker;
-import it.gov.pagopa.payhub.activities.util.faker.TreasuryFaker;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.faker.PaymentsReportingFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.TransferFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.TreasuryFaker;
 import it.gov.pagopa.pu.classification.dto.generated.ClassificationsEnum;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentNotificationNoPII;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentsReporting;

@@ -1,6 +1,6 @@
 package it.gov.pagopa.payhub.activities.config.json;
 
-import it.gov.pagopa.payhub.activities.util.Constants;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import org.springframework.context.annotation.Configuration;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;

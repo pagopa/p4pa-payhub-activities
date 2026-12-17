@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.config.json;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import it.gov.pagopa.payhub.activities.util.Constants;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

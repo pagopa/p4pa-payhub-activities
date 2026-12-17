@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.connector.pagopapayments;
 
 import it.gov.pagopa.payhub.activities.connector.auth.AuthnService;
 import it.gov.pagopa.payhub.activities.connector.pagopapayments.client.PaymentsReportingPagoPaClient;
-import it.gov.pagopa.payhub.activities.util.faker.OrganizationFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.OrganizationFaker;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.PaymentsReportingIdDTO;
 import org.junit.jupiter.api.AfterEach;

@@ -2,8 +2,8 @@ package it.gov.pagopa.payhub.activities.service.receipt;
 
 import it.gov.pagopa.payhub.activities.config.FoldersPathsConfig;
 import it.gov.pagopa.payhub.activities.service.files.XMLMarshallerService;
-import it.gov.pagopa.payhub.activities.util.AESUtils;
-import it.gov.pagopa.payhub.activities.util.FileShareUtils;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.FileShareUtils;
 import it.gov.pagopa.payhub.activities.xsd.receipt.pagopa.CtReceiptV2;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDTO;
 import jakarta.xml.bind.JAXBContext;

@@ -1,6 +1,6 @@
 package it.gov.pagopa.payhub.activities.activity.ingestionflow.sendnotification;
 
-import static it.gov.pagopa.payhub.activities.util.faker.IngestionFlowFileFaker.buildIngestionFlowFile;
+import static it.gov.pagopa.payhub.activities.utils.faker.IngestionFlowFileFaker.buildIngestionFlowFile;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;

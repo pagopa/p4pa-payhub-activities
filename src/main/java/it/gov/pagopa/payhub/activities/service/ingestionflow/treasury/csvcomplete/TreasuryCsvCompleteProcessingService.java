@@ -22,7 +22,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static it.gov.pagopa.payhub.activities.util.TreasuryUtils.generateTechnicalIuf;
+import static it.gov.pagopa.payhub.activities.utils.TreasuryUtils.generateTechnicalIuf;
 
 @Service
 @Lazy

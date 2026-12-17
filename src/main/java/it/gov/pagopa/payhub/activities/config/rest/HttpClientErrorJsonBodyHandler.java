@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.config.rest;
 
 import it.gov.pagopa.payhub.activities.exception.common.*;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import jakarta.annotation.Nonnull;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;

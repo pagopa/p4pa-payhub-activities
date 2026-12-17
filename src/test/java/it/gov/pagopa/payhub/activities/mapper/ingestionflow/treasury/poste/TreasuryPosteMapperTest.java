@@ -1,13 +1,13 @@
 package it.gov.pagopa.payhub.activities.mapper.ingestionflow.treasury.poste;
 
 import static it.gov.pagopa.payhub.activities.mapper.ingestionflow.treasury.poste.TreasuryPosteMapper.POSTE_DATE_FORMAT;
-import static it.gov.pagopa.payhub.activities.util.TestUtils.LOCALDATE;
-import static it.gov.pagopa.payhub.activities.util.TestUtils.checkNotNullFields;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.LOCALDATE;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.checkNotNullFields;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.treasury.poste.TreasuryPosteIngestionFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import it.gov.pagopa.pu.classification.dto.generated.TreasuryOrigin;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
 import java.math.BigDecimal;

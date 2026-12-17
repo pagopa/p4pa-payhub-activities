@@ -5,9 +5,9 @@ import it.gov.pagopa.payhub.activities.connector.debtposition.InstallmentService
 import it.gov.pagopa.payhub.activities.connector.debtposition.TransferService;
 import it.gov.pagopa.payhub.activities.dto.classifications.IudClassificationActivityResult;
 import it.gov.pagopa.payhub.activities.service.classifications.TransferClassificationStoreService;
-import it.gov.pagopa.payhub.activities.util.faker.InstallmentFaker;
-import it.gov.pagopa.payhub.activities.util.faker.PaymentNotificationFaker;
-import it.gov.pagopa.payhub.activities.util.faker.TransferFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.InstallmentFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.PaymentNotificationFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.TransferFaker;
 import it.gov.pagopa.pu.classification.dto.generated.ClassificationsEnum;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentNotificationNoPII;
 import it.gov.pagopa.pu.debtpositions.dto.generated.*;
@@ -106,16 +106,12 @@ class IudClassificationActivityTest {
         Objects.requireNonNull(
                 Objects.requireNonNull(installmentNoPII.getEmbedded()
                 ).getInstallmentNoPIIs()
-        ).forEach(installment -> {
-            installment.setInstallmentId(1L);
-        });
+        ).forEach(installment -> installment.setInstallmentId(1L));
 
         CollectionModelTransfer transferModel = TransferFaker.buildCollectionModelTransfer();
         Objects.requireNonNull(Objects.requireNonNull(transferModel.getEmbedded()
                 ).getTransfers()
-        ).forEach(transfer -> {
-            transfer.setTransferIndex(1);
-        });
+        ).forEach(transfer -> transfer.setTransferIndex(1));
 
         when(installmentServiceMock.getInstallmentsByOrgIdAndIudAndStatus(
                 Mockito.eq(1L),
@@ -173,9 +169,7 @@ class IudClassificationActivityTest {
         CollectionModelInstallmentNoPII installmentNoPII = InstallmentFaker.buildCollectionModelInstallmentNoPII();
         Objects.requireNonNull(Objects.requireNonNull(installmentNoPII.getEmbedded()
                 ).getInstallmentNoPIIs()
-        ).forEach(installment -> {
-            installment.setInstallmentId(1L);
-        });
+        ).forEach(installment -> installment.setInstallmentId(1L));
         CollectionModelTransfer expectedTransferModel = TransferFaker.buildCollectionModelTransfer();
         expectedTransferModel.setEmbedded(new CollectionModelTransferEmbedded(Collections.emptyList()));
 

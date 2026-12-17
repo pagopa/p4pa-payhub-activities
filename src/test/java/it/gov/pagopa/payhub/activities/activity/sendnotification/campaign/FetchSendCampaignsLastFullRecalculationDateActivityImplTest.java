@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.activity.sendnotification.campaign;
 
 import it.gov.pagopa.payhub.activities.connector.sendnotification.CampaignService;
-import it.gov.pagopa.payhub.activities.util.Constants;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

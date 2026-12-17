@@ -14,7 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
-import static it.gov.pagopa.payhub.activities.util.faker.PaymentsReportingFaker.buildPaymentsReporting;
+import static it.gov.pagopa.payhub.activities.utils.faker.PaymentsReportingFaker.buildPaymentsReporting;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)

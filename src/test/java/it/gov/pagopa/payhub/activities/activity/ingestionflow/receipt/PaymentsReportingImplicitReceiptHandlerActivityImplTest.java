@@ -7,9 +7,9 @@ import it.gov.pagopa.payhub.activities.connector.organization.OrganizationServic
 import it.gov.pagopa.payhub.activities.dto.classifications.PaymentsReportingTransferDTO;
 import it.gov.pagopa.payhub.activities.exception.common.InvalidValueException;
 import it.gov.pagopa.payhub.activities.mapper.ingestionflow.receipt.PaymentsReporting2ReceiptMapper;
-import it.gov.pagopa.payhub.activities.util.DebtPositionUtilities;
-import it.gov.pagopa.payhub.activities.util.faker.OrganizationFaker;
-import it.gov.pagopa.payhub.activities.util.faker.PaymentsReportingFaker;
+import it.gov.pagopa.payhub.activities.utils.DebtPositionUtilities;
+import it.gov.pagopa.payhub.activities.utils.faker.OrganizationFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.PaymentsReportingFaker;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentsReporting;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDebtorDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDTO;

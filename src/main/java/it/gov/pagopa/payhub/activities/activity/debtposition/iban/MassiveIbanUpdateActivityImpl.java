@@ -4,9 +4,8 @@ import io.temporal.activity.Activity;
 import io.temporal.activity.ActivityExecutionContext;
 import it.gov.pagopa.payhub.activities.connector.debtposition.DebtPositionService;
 import it.gov.pagopa.payhub.activities.dto.debtposition.DebtPositionIdViewFilters;
-import it.gov.pagopa.payhub.activities.util.ThreadUtils;
+import it.gov.pagopa.payhub.activities.utils.ThreadUtils;
 import it.gov.pagopa.pu.debtpositions.dto.generated.*;
-import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
@@ -19,7 +18,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.Semaphore;
 
-@Slf4j
 @Lazy
 @Service
 public class MassiveIbanUpdateActivityImpl implements MassiveIbanUpdateActivity {

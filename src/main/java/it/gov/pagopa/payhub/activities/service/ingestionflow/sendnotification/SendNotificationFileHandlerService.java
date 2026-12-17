@@ -1,22 +1,21 @@
 package it.gov.pagopa.payhub.activities.service.ingestionflow.sendnotification;
 
-import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
-
 import it.gov.pagopa.payhub.activities.config.FoldersPathsConfig;
-import it.gov.pagopa.payhub.activities.util.AESUtils;
-import it.gov.pagopa.payhub.activities.util.FileShareUtils;
-import java.io.IOException;
-import java.nio.file.DirectoryStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.FileShareUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
+
 @Lazy
 @Service
-@Slf4j
 public class SendNotificationFileHandlerService {
 
   private final String dataCipherPsw;

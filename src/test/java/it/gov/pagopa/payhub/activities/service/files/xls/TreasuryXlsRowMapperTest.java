@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.service.files.xls;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.treasury.xls.TreasuryXlsIngestionFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static it.gov.pagopa.payhub.activities.util.TestUtils.LOCAL_DATE_2024;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.LOCAL_DATE_2024;
 
 @ExtendWith(MockitoExtension.class)
 class TreasuryXlsRowMapperTest {

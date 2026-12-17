@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.service.email;
 import it.gov.pagopa.payhub.activities.connector.organization.BrokerConfigurationService;
 import it.gov.pagopa.payhub.activities.connector.organization.BrokerService;
 import it.gov.pagopa.payhub.activities.exception.email.InvalidEmailConfigurationException;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import it.gov.pagopa.pu.organization.dto.generated.Broker;
 import it.gov.pagopa.pu.organization.dto.generated.EmailServerConfig;
 import it.gov.pagopa.pu.organization.dto.generated.EmailServerConfigDTO;

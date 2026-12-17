@@ -5,8 +5,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import it.gov.pagopa.payhub.activities.config.FoldersPathsConfig;
-import it.gov.pagopa.payhub.activities.util.AESUtils;
-import it.gov.pagopa.payhub.activities.util.FileShareUtils;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.FileShareUtils;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

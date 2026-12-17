@@ -1,6 +1,6 @@
 package it.gov.pagopa.payhub.activities.mapper.ingestionflow.receipt;
 
-import static it.gov.pagopa.payhub.activities.util.Utilities.bigDecimalEuroToLongCentsAmount;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.bigDecimalEuroToLongCentsAmount;
 
 import io.micrometer.common.util.StringUtils;
 import it.gov.pagopa.pagopa_api.xsd.common_types.v1_0.CtMapEntry;
@@ -9,8 +9,8 @@ import it.gov.pagopa.payhub.activities.connector.organization.OrganizationServic
 import it.gov.pagopa.payhub.activities.dto.ingestion.receipt.ReceiptIngestionFlowFileDTO;
 import it.gov.pagopa.payhub.activities.exception.organization.OrganizationNotFoundException;
 import it.gov.pagopa.payhub.activities.service.receipt.RtFileHandlerService;
-import it.gov.pagopa.payhub.activities.util.DebtPositionUtilities;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.DebtPositionUtilities;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.payhub.activities.xsd.receipt.pagopa.CtReceiptV2;
 import it.gov.pagopa.payhub.activities.xsd.receipt.pagopa.CtSubject;
 import it.gov.pagopa.payhub.activities.xsd.receipt.pagopa.CtTransferPAReceiptV2;

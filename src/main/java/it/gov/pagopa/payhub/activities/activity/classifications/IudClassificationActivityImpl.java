@@ -1,6 +1,6 @@
 package it.gov.pagopa.payhub.activities.activity.classifications;
 
-import static it.gov.pagopa.payhub.activities.util.DebtPositionUtilities.INSTALLMENT_PAID_STATUSES_LIST;
+import static it.gov.pagopa.payhub.activities.utils.DebtPositionUtilities.INSTALLMENT_PAID_STATUSES_LIST;
 
 import it.gov.pagopa.payhub.activities.connector.classification.PaymentNotificationService;
 import it.gov.pagopa.payhub.activities.connector.debtposition.InstallmentService;

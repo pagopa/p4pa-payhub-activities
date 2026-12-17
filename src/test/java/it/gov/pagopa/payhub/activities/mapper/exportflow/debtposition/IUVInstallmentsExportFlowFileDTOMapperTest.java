@@ -11,10 +11,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import static it.gov.pagopa.payhub.activities.util.TestUtils.checkNotNullFields;
-import static it.gov.pagopa.payhub.activities.util.faker.DebtPositionTypeOrgFaker.buildDebtPositionTypeOrgDTO;
-import static it.gov.pagopa.payhub.activities.util.faker.InstallmentFaker.buildInstallmentDTO;
-import static it.gov.pagopa.payhub.activities.util.faker.TransferFaker.buildTransferDTO;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.checkNotNullFields;
+import static it.gov.pagopa.payhub.activities.utils.faker.DebtPositionTypeOrgFaker.buildDebtPositionTypeOrgDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.InstallmentFaker.buildInstallmentDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.TransferFaker.buildTransferDTO;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Objects;

@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.connector.debtposition.client;
 
 import it.gov.pagopa.payhub.activities.connector.debtposition.config.DebtPositionApisHolder;
 import it.gov.pagopa.payhub.activities.exception.common.RestInvokeNotFoundException;
-import it.gov.pagopa.payhub.activities.util.faker.TransferFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.TransferFaker;
 import it.gov.pagopa.pu.debtpositions.client.generated.TransferSearchControllerApi;
 import it.gov.pagopa.pu.debtpositions.dto.generated.CollectionModelTransfer;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentStatus;

@@ -9,9 +9,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import static it.gov.pagopa.payhub.activities.util.IoNotificationPlaceholderUtils.ITALIAN_DATE_FORMAT;
-import static it.gov.pagopa.payhub.activities.util.IoNotificationPlaceholderUtils.applyPlaceholder;
-import static it.gov.pagopa.payhub.activities.util.Utilities.centsAmountToEuroString;
+import static it.gov.pagopa.payhub.activities.utils.IoNotificationPlaceholderUtils.ITALIAN_DATE_FORMAT;
+import static it.gov.pagopa.payhub.activities.utils.IoNotificationPlaceholderUtils.applyPlaceholder;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.centsAmountToEuroString;
 
 @Service
 @Lazy
