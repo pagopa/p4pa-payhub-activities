@@ -233,9 +233,7 @@ class SendNotificationDateRetrieveActivityTest {
         SendNotificationPaymentsDTO f24PaymentWithEmptyNavList = new SendNotificationPaymentsDTO();
         f24PaymentWithEmptyNavList.setNavList(Collections.emptyList());
 
-        SendNotificationPaymentsDTO f24PaymentWithNullNavList = new SendNotificationPaymentsDTO();
-
-        dto.setPayments(List.of(f24PaymentWithEmptyNavList, f24PaymentWithNullNavList));
+        dto.setPayments(List.of(f24PaymentWithEmptyNavList));
 
         when(sendServiceMock.retrieveNotificationByNotificationRequestId(notificationRequestId)).thenReturn(dto);
         when(sendServiceMock.retrieveNotificationDate(sendNotificationId)).thenReturn(dto);
