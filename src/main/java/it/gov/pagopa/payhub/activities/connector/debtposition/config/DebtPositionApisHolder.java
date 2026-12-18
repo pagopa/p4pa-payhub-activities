@@ -43,7 +43,7 @@ public class DebtPositionApisHolder {
 
     public DebtPositionApisHolder(
         DebtPositionApiClientConfig clientConfig,
-        RestTemplateBuilder restTemplateBuilder,
+        RestClient.Builder restClientBuilder,
         JsonMapper jsonMapper
     ) {
         RestTemplate restTemplate = restTemplateBuilder.build();

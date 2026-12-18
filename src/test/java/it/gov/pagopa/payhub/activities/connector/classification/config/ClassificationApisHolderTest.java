@@ -3,16 +3,10 @@ package it.gov.pagopa.payhub.activities.connector.classification.config;
 import it.gov.pagopa.payhub.activities.config.json.JsonConfig;
 import it.gov.pagopa.payhub.activities.connector.BaseApiHolderTest;
 import it.gov.pagopa.pu.classification.dto.generated.*;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -40,9 +34,9 @@ class ClassificationApisHolderTest extends BaseApiHolderTest {
                 .baseUrl("http://example.com")
                 .maxAttempts(3)
                 .build();
-        apisHolder = new ClassificationApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+        apisHolder = new ClassificationApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-        verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getAssessmentsControllerApi(null));
+        verifyApplicationNameConfiguration(apisHolder.getAssessmentsControllerApi(null));
     }
     @AfterEach
     void verifyNoMoreInteractions() {

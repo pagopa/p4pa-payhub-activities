@@ -4,7 +4,6 @@ import it.gov.pagopa.payhub.activities.config.rest.HttpClientErrorJsonBodyHandle
 import it.gov.pagopa.payhub.activities.connector.sendnotification.mapper.SendNotificationErrorDTOMapper;
 import it.gov.pagopa.pu.sendnotification.client.generated.*;
 import it.gov.pagopa.pu.sendnotification.generated.ApiClient;
-import it.gov.pagopa.pu.sendnotification.generated.BaseApi;
 import it.gov.pagopa.pu.sendnotification.dto.generated.SendNotificationErrorDTO;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.restclient.RestTemplateBuilder;
@@ -30,7 +29,7 @@ public class SendApisHolder {
 
     public SendApisHolder(
         SendApiClientConfig clientConfig,
-        RestTemplateBuilder restTemplateBuilder,
+        RestClient.Builder restClientBuilder,
         JsonMapper jsonMapper
     ) {
         this.restTemplate = restTemplateBuilder.build();
@@ -78,7 +77,7 @@ public class SendApisHolder {
         return getApi(accessToken, paymentsApi);
     }
 
-    private <T extends BaseApi> T getApi(String accessToken, T api) {
+    private <T> T getApi(String accessToken, T api) {
         bearerTokenHolder.set(accessToken);
         return api;
     }

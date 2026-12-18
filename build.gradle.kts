@@ -362,7 +362,7 @@ tasks.register<GenerateTask>("openApiGenerateWORKFLOWHUB") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }
 
 tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
@@ -395,7 +395,7 @@ tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -430,7 +430,7 @@ tasks.register<GenerateTask>("openApiGenerateIONOTIFICATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -465,7 +465,7 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -513,7 +513,7 @@ tasks.register<GenerateTask>("openApiGenerateDEBTPOSITIONS") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -556,7 +556,7 @@ tasks.register<GenerateTask>("openApiGenerateCLASSIFICATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -597,7 +597,7 @@ tasks.register<GenerateTask>("openApiGeneratePAGOPAPAYMENTS") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -641,7 +641,7 @@ tasks.register<GenerateTask>("openApiGeneratePROCESSEXECUTIONS") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -676,7 +676,7 @@ tasks.register<GenerateTask>("openApiGenerateP4PASENDNOTIFICATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -715,5 +715,5 @@ tasks.register<GenerateTask>("openApiGeneratePUSIL") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }

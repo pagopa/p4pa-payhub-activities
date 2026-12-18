@@ -8,7 +8,6 @@ import it.gov.pagopa.pu.pagopapayments.client.generated.PaymentsReportingApi;
 import it.gov.pagopa.pu.pagopapayments.client.generated.PrintPaymentNoticeApi;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.PagoPaPaymentsErrorDTO;
 import it.gov.pagopa.pu.pagopapayments.generated.ApiClient;
-import it.gov.pagopa.pu.pagopapayments.generated.BaseApi;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.annotation.Lazy;
@@ -27,7 +26,7 @@ public class PagoPaPaymentsApisHolder {
 
     public PagoPaPaymentsApisHolder(
             PagoPaPaymentsApiClientConfig clientConfig,
-            RestTemplateBuilder restTemplateBuilder,
+            RestClient.Builder restClientBuilder,
             JsonMapper jsonMapper
     ) {
         RestTemplate restTemplate = restTemplateBuilder.build();
@@ -71,7 +70,7 @@ public class PagoPaPaymentsApisHolder {
         return getApi(accessToken, printPaymentNoticeApi);
     }
 
-    private <T extends BaseApi> T getApi(String accessToken, T api) {
+    private <T> T getApi(String accessToken, T api) {
         bearerTokenHolder.set(accessToken);
         return api;
     }
