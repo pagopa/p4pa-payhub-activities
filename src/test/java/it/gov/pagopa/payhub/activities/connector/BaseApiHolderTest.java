@@ -42,6 +42,13 @@ public abstract class BaseApiHolderTest {
   protected final RestClient.Builder restClientBuilder = Mockito.spy(RestClient.builder());
   protected final MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).ignoreExpectOrder(true).build();
 
+  @AfterEach
+  void clear() {
+    server.verify();
+    server.reset();
+    Mockito.reset(restClientBuilder);
+  }
+
   /**
    * To assert that the applicationName provided to {@link BodyPrinterWhenErrorInterceptor} and {@link HttpClientErrorJsonBodyHandler} matches the package of the connector.
    * It requires the holder to be built with printBodyWhenError enabled.
