@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpHeaders;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -15,130 +16,116 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class DebtPositionApisHolderTest extends BaseApiHolderTest {
-    @Mock
-    private RestTemplateBuilder restTemplateBuilderMock;
 
     private DebtPositionApisHolder apisHolder;
     private DebtPositionApiClientConfig apiClientConfig;
 
     @BeforeEach
     void setUp() {
-        when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-        when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
         apiClientConfig = DebtPositionApiClientConfig.builder()
-            .baseUrl("http://example.com")
+                .baseUrl("http://example.com")
                 .maxAttempts(3)
-            .build();
+                .printBodyWhenError(true)
+                .build();
         apisHolder = new DebtPositionApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
         verifyApplicationNameConfiguration(apisHolder.getInstallmentApi(null));
-    }
-
-    @AfterEach
-    void verifyNoMoreInteractions() {
-        Mockito.verifyNoMoreInteractions(
-            restTemplateBuilderMock,
-            restTemplateMock
-        );
     }
 
     @Test
     void testRetryConfiguration() {
         assertRetry(apiClientConfig,
                 accessToken -> apisHolder.getSpontaneousFormSearchControllerApi(accessToken)
-                        .crudSpontaneousFormsFindByOrganizationIdAndCode(1L, "code"),
-                new ParameterizedTypeReference<>() {}
+                        .crudSpontaneousFormsFindByOrganizationIdAndCode(1L, "code")
+        );
+    }
+
+    @Test
+    void testClientErrorHandling() {
+        assertClientErrorTranscodedWithoutRetry(
+                accessToken -> apisHolder.getSpontaneousFormSearchControllerApi(accessToken)
+                        .crudSpontaneousFormsFindByOrganizationIdAndCode(1L, "code")
         );
     }
 
     @Test
     void whenGetDebtPositionEntityControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionEntityControllerApi(accessToken)
-                .crudGetDebtposition("0"),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionEntityControllerApi(accessToken)
+                        .crudGetDebtposition("0"),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetDebtPositionApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         SyncStatusUpdateRequestDTO iupdSyncStatusUpdateDTO = new SyncStatusUpdateRequestDTO();
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionApi(accessToken)
-                .finalizeSyncStatus(0L, iupdSyncStatusUpdateDTO),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionApi(accessToken)
+                        .finalizeSyncStatus(0L, iupdSyncStatusUpdateDTO),
+                apisHolder::unload);
     }
 
     @Test
     void givenExternalUserIdWhenGetDebtPositionApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         SyncStatusUpdateRequestDTO iupdSyncStatusUpdateDTO = new SyncStatusUpdateRequestDTO();
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            (accessToken, userId) -> apisHolder.getDebtPositionApi(accessToken, userId)
-                .finalizeSyncStatus(0L, iupdSyncStatusUpdateDTO),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload,
-            true);
+                (accessToken, userId) -> apisHolder.getDebtPositionApi(accessToken, userId)
+                        .finalizeSyncStatus(0L, iupdSyncStatusUpdateDTO),
+                apisHolder::unload,
+                AUTH_TYPE.BEARER,
+                HttpHeaders.AUTHORIZATION,
+                true);
     }
 
     @Test
     void whenGetTransferSearchControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getTransferSearchControllerApi(accessToken)
-                .crudTransfersFindBySemanticKey(0L, "iuv", "iud", 1,
-                    Set.of(InstallmentStatus.PAID, InstallmentStatus.REPORTED)),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getTransferSearchControllerApi(accessToken)
+                        .crudTransfersFindBySemanticKey(0L, "iuv", "iud", 1,
+                                Set.of(InstallmentStatus.PAID, InstallmentStatus.REPORTED)),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetTransferApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getTransferApi(accessToken)
-                .notifyReportedTransferId(0L, new TransferReportedRequest()),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getTransferApi(accessToken)
+                        .notifyReportedTransferId(0L, new TransferReportedRequest()),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetReceiptApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getReceiptApi(accessToken)
-                .createReceipt(new ReceiptWithAdditionalNodeDataDTO()),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getReceiptApi(accessToken)
+                        .createReceipt(new ReceiptWithAdditionalNodeDataDTO()),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetDebtPositionTypeOrgApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionTypeOrgApi(accessToken)
-                .getIONotificationDetails(1L, PaymentEventType.DP_CREATED),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionTypeOrgApi(accessToken)
+                        .getIONotificationDetails(1L, PaymentEventType.DP_CREATED),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetDebtPositionTypeOrgEntityApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionTypeOrgEntityApi(accessToken)
-                .crudGetDebtpositiontypeorg("1"),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionTypeOrgEntityApi(accessToken)
+                        .crudGetDebtpositiontypeorg("1"),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetReceiptNoPiiSearchControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getReceiptNoPiiSearchControllerApi(accessToken)
-                .crudReceiptsGetByTransferId(1L),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getReceiptNoPiiSearchControllerApi(accessToken)
+                        .crudReceiptsGetByTransferId(1L),
+                apisHolder::unload);
     }
 
     @Test
@@ -150,126 +137,114 @@ class DebtPositionApisHolderTest extends BaseApiHolderTest {
         Long debtPositionTypeOrgId = 1L;
 
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDataExportsApi(accessToken)
-                .exportPaidInstallments(organizationId, operatorExternalUserId, paymentDateFrom, paymentDateTo, null, null, debtPositionTypeOrgId, null, 0, 10, null),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDataExportsApi(accessToken)
+                        .exportPaidInstallments(organizationId, operatorExternalUserId, paymentDateFrom, paymentDateTo, null, null, debtPositionTypeOrgId, null, 0, 10, null),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetDebtPositionTypeOrgSearchControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
-                .crudDebtPositionTypeOrgsGetDebtPositionTypeOrgByInstallmentId(1L),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
+                        .crudDebtPositionTypeOrgsGetDebtPositionTypeOrgByInstallmentId(1L),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetInstallmentNoPiiEntityControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getInstallmentNoPiiEntityControllerApi(accessToken)
-                .crudGetInstallmentnopii("1"),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getInstallmentNoPiiEntityControllerApi(accessToken)
+                        .crudGetInstallmentnopii("1"),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetInstallmentNoPiiSearchControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken ->
-                apisHolder.getInstallmentNoPiiSearchControllerApi(accessToken)
-                    .crudInstallmentsGetByOrganizationIdAndReceiptId(0L, 1L, List.of()),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload
+                accessToken ->
+                        apisHolder.getInstallmentNoPiiSearchControllerApi(accessToken)
+                                .crudInstallmentsGetByOrganizationIdAndReceiptId(0L, 1L, List.of()),
+                apisHolder::unload
         );
     }
 
     @Test
     void whenGetInstallmentsEntityExtendedControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> {
-                apisHolder.getInstallmentsEntityExtendedControllerApi(accessToken)
-                    .updateDueDate(1L, LocalDate.now());
-                return voidMock;
-            },
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload
+                accessToken -> {
+                    apisHolder.getInstallmentsEntityExtendedControllerApi(accessToken)
+                            .updateDueDate(1L, LocalDate.now());
+                    return null;
+                },
+                apisHolder::unload
         );
     }
 
     @Test
     void whenGetPaymentOptionEntityExtendedControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> {
-                apisHolder.getPaymentOptionEntityExtendedControllerApi(accessToken)
-                    .updateStatus(1L, PaymentOptionStatus.PAID);
-                return voidMock;
-            },
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload
+                accessToken -> {
+                    apisHolder.getPaymentOptionEntityExtendedControllerApi(accessToken)
+                            .updateStatus(1L, PaymentOptionStatus.PAID);
+                    return null;
+                },
+                apisHolder::unload
         );
     }
 
     @Test
     void whenGetInstallmentApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getInstallmentApi(accessToken)
-                .getInstallmentsByOrganizationIdAndNav(0L, "nav", null),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getInstallmentApi(accessToken)
+                        .getInstallmentsByOrganizationIdAndNav(0L, "nav", null),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetDebtPositionTypeEntityControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionTypeEntityControllerApi(accessToken)
-                .crudCreateDebtpositiontype(new DebtPositionTypeRequestBody()),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionTypeEntityControllerApi(accessToken)
+                        .crudCreateDebtpositiontype(new DebtPositionTypeRequestBody()),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetDebtPositionTypeSearchControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionTypeSearchControllerApi(accessToken)
-                .crudDebtPositionTypesFindByMainFields(
-                    "debtPositionTypeCode",
-                    1L,
-                    "orgType",
-                    "macroArea",
-                    null,
-                    null,
-                    null),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionTypeSearchControllerApi(accessToken)
+                        .crudDebtPositionTypesFindByMainFields(
+                                "debtPositionTypeCode",
+                                1L,
+                                "orgType",
+                                "macroArea",
+                                null,
+                                null,
+                                null),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetDebtPositionSearchControllerApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getDebtPositionSearchControllerApi(accessToken)
-                .crudDebtPositionsFindByInstallmentId(1L),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getDebtPositionSearchControllerApi(accessToken)
+                        .crudDebtPositionsFindByInstallmentId(1L),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetSpontaneousFormApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getSpontaneousFormApi(accessToken)
-                .createSpontaneousForm(new SpontaneousForm()),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getSpontaneousFormApi(accessToken)
+                        .createSpontaneousForm(new SpontaneousForm()),
+                apisHolder::unload);
     }
 
     @Test
     void whenGetSpontaneousFormSearchControllerApiThenAuthenticationShouldBeSetInThreadSafe() throws InterruptedException {
         assertAuthenticationShouldBeSetInThreadSafeMode(
-            accessToken -> apisHolder.getSpontaneousFormSearchControllerApi(accessToken)
-                .crudSpontaneousFormsFindByOrganizationIdAndCode(1L, "code"),
-            new ParameterizedTypeReference<>() {},
-            apisHolder::unload);
+                accessToken -> apisHolder.getSpontaneousFormSearchControllerApi(accessToken)
+                        .crudSpontaneousFormsFindByOrganizationIdAndCode(1L, "code"),
+                apisHolder::unload);
     }
 
     @Test
@@ -277,7 +252,6 @@ class DebtPositionApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getDebtPositionIdViewSearchControllerApi(accessToken)
                         .crudDebtPositionIdViewGetDebtPositionIdsByIbansAndDptoId(1L, "iban", true, Collections.emptyList(), "postalIban", 1L, 0, 10, Collections.emptyList()),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 }

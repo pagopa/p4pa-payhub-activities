@@ -9,10 +9,9 @@ import it.gov.pagopa.pu.pagopapayments.client.generated.PrintPaymentNoticeApi;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.PagoPaPaymentsErrorDTO;
 import it.gov.pagopa.pu.pagopapayments.generated.ApiClient;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Lazy
@@ -29,15 +28,11 @@ public class PagoPaPaymentsApisHolder {
             RestClient.Builder restClientBuilder,
             JsonMapper jsonMapper
     ) {
-        RestTemplate restTemplate = restTemplateBuilder.build();
-        ApiClient apiClient = new ApiClient(restTemplate);
+        RestClient restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "PAGOPA-PAYMENTS",
+                PagoPaPaymentsErrorDTO.class, PagoPaPaymentsErrorDTOMapper::map));
+        ApiClient apiClient = new ApiClient(restClient);
         apiClient.setBasePath(clientConfig.getBaseUrl());
         apiClient.setBearerToken(bearerTokenHolder::get);
-        apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-        apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-
-        restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "PAGOPA-PAYMENTS", clientConfig.isPrintBodyWhenError(),
-                PagoPaPaymentsErrorDTO.class, PagoPaPaymentsErrorDTOMapper::map));
 
         this.acaApi = new AcaApi(apiClient);
         this.paymentsReportingApi = new PaymentsReportingApi(apiClient);

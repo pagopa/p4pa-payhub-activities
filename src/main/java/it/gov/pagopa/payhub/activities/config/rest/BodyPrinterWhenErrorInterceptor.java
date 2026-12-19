@@ -1,6 +1,6 @@
 package it.gov.pagopa.payhub.activities.config.rest;
 
-import it.gov.pagopa.pu.ciebatch.utils.SecurityUtils;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import jakarta.annotation.Nonnull;
 import lombok.Getter;
 import org.slf4j.Logger;
@@ -44,7 +44,7 @@ public class BodyPrinterWhenErrorInterceptor implements ClientHttpRequestInterce
     Charset charset = contentType != null && contentType.getCharset() != null ? contentType.getCharset() : StandardCharsets.UTF_8;
     errorBodyLogger.info("{} {} Returned status {}: {}",
       request.getMethod(),
-      SecurityUtils.removePiiFromURI(request.getURI()),
+      Utilities.removePiiFromURI(request.getURI()),
       response.getStatusCode(),
       new String(responseBody, charset).replace("\n", "").replace("\r", ""));
     return response;

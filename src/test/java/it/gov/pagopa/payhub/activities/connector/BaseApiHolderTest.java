@@ -1,17 +1,20 @@
 package it.gov.pagopa.payhub.activities.connector;
 
-import it.gov.pagopa.pu.ciebatch.config.rest.ApiClientConfig;
-import it.gov.pagopa.pu.ciebatch.config.rest.BodyPrinterWhenErrorInterceptor;
-import it.gov.pagopa.pu.ciebatch.config.rest.HttpClientErrorJsonBodyHandler;
-import it.gov.pagopa.pu.ciebatch.exception.common.RestInvokeNotFoundException;
+import it.gov.pagopa.payhub.activities.config.rest.ApiClientConfig;
+import it.gov.pagopa.payhub.activities.config.rest.BodyPrinterWhenErrorInterceptor;
+import it.gov.pagopa.payhub.activities.config.rest.HttpClientErrorJsonBodyHandler;
+import it.gov.pagopa.payhub.activities.connector.debtposition.config.ApiClientExt;
+import it.gov.pagopa.payhub.activities.exception.common.RestInvokeNotFoundException;
 import org.junit.jupiter.api.Assertions;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
+import org.springframework.data.util.Pair;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.test.web.client.ResponseActions;
 import org.springframework.test.web.client.response.MockRestResponseCreators;
 import org.springframework.web.client.RestClient;
 
@@ -21,6 +24,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.IntStream;
@@ -89,18 +93,25 @@ public abstract class BaseApiHolderTest {
 
   @SuppressWarnings("SameParameterValue")
   protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(Function<String, T> apiInvoke, Runnable apiUnloader, AUTH_TYPE authType, String authHeader) throws InterruptedException {
-    List<String> accessTokens = IntStream.rangeClosed(0, 100)
-      .mapToObj(i -> "accessToken" + i)
+    assertAuthenticationShouldBeSetInThreadSafeMode((accessToken, unused) -> apiInvoke.apply(accessToken), apiUnloader, authType, authHeader, false);
+  }
+  protected <T> void assertAuthenticationShouldBeSetInThreadSafeMode(BiFunction<String, String, T> apiInvoke, Runnable apiUnloader, AUTH_TYPE authType, String authHeader, boolean expecteUserIdHeader) throws InterruptedException {
+    List<Pair<String, String>> accessTokens = IntStream.rangeClosed(0, 100)
+      .mapToObj(i -> Pair.of("accessToken" + i, "userId" + i))
       .toList();
 
-    accessTokens.forEach(accessToken -> server
-      .expect(ExpectedCount.once(), anything())
-      .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken))
-      .andRespond(MockRestResponseCreators.withNoContent()));
+    accessTokens.forEach(accessToken -> {
+      ResponseActions stub = server.expect(ExpectedCount.once(), anything())
+              .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken.getFirst()));
+        if(expecteUserIdHeader){
+            stub.andExpect(header(ApiClientExt.HEADER_USER_ID, accessToken.getSecond()));
+        }
+      stub.andRespond(MockRestResponseCreators.withNoContent());
+    });
 
     try (ExecutorService executorService = Executors.newFixedThreadPool(10)) {
       executorService.invokeAll(accessTokens.stream()
-          .map(accessToken -> (Callable<?>) () -> apiInvoke.apply(accessToken))
+          .map(accessToken -> (Callable<?>) () -> apiInvoke.apply(accessToken.getFirst(), accessToken.getSecond()))
           .toList())
         .forEach(future -> {
           try {

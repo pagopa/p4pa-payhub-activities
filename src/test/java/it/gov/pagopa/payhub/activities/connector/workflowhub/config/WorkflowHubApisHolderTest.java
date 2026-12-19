@@ -9,45 +9,37 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class WorkflowHubApisHolderTest extends BaseApiHolderTest {
-
-    @Mock
-    private RestTemplateBuilder restTemplateBuilderMock;
 
     private WorkflowHubApisHolder apisHolder;
     private WorkflowHubApiClientConfig apiClientConfig;
 
     @BeforeEach
     void init() {
-        when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-        when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
         apiClientConfig = WorkflowHubApiClientConfig.builder()
                 .baseUrl("http://example.com")
                 .maxAttempts(3)
+                .printBodyWhenError(true)
                 .build();
         apisHolder = new WorkflowHubApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
         verifyApplicationNameConfiguration(apisHolder.getDebtPositionApi(null));
     }
 
-    @AfterEach
-    void verifyNoMoreInteractions() {
-        Mockito.verifyNoMoreInteractions(
-                restTemplateBuilderMock,
-                restTemplateMock
-        );
-    }
-
     @Test
     void testRetryConfiguration() {
         assertRetry(apiClientConfig,
                 accessToken -> apisHolder.getDebtPositionApi(accessToken)
-                        .syncDebtPosition(new SyncDebtPositionRequestDTO(), false, false, PaymentEventType.DP_CREATED, null),
-                new ParameterizedTypeReference<>() {}
+                        .syncDebtPosition(new SyncDebtPositionRequestDTO(), false, false, PaymentEventType.DP_CREATED, null)
+        );
+    }
+
+    @Test
+    void testClientErrorHandling() {
+        assertClientErrorTranscodedWithoutRetry(
+                accessToken -> apisHolder.getDebtPositionApi(accessToken)
+                        .syncDebtPosition(new SyncDebtPositionRequestDTO(), false, false, PaymentEventType.DP_CREATED, null)
         );
     }
 
@@ -56,7 +48,6 @@ class WorkflowHubApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getWorkflowHubApi(accessToken)
                             .getWorkflowStatus("workflowId"),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 
@@ -65,7 +56,6 @@ class WorkflowHubApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getDebtPositionApi(accessToken)
                         .syncDebtPosition(new SyncDebtPositionRequestDTO(), false, false, PaymentEventType.DP_CREATED, null),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 }
