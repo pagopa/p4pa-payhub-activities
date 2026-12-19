@@ -51,7 +51,7 @@ public class SendNotificationDateRetrieveActivityImpl implements SendNotificatio
                 });
 
         List<SendNotificationPaymentsDTO> paymentsWithoutDate = sendNotificationDTO.getPayments().stream()
-                .filter(payment -> payment.getNotificationDate() == null)
+                .filter(payment -> payment.getNotificationDate() == null && payment.getDebtPositionId()!=null)
                 .toList();
 
         if (paymentsWithoutDate.isEmpty()) {
