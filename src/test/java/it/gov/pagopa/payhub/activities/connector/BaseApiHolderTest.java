@@ -139,7 +139,7 @@ public abstract class BaseApiHolderTest {
         server.expect(ExpectedCount.times(apiClientConfig.getMaxAttempts()), anything())
           .andRespond(MockRestResponseCreators.withStatus(httpStatus));
 
-        Assertions.assertThrows(RuntimeException.class, () -> apiInvoke.apply("accessToken"), "Unexpected behavior for status " + httpStatus);
+        Assertions.assertThrows(HttpStatusCodeException.class, () -> apiInvoke.apply("accessToken"), "Unexpected behavior for status " + httpStatus);
         server.verify();
         server.reset();
 
