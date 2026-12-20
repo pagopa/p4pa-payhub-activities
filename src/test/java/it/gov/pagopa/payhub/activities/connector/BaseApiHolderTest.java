@@ -5,6 +5,7 @@ import it.gov.pagopa.payhub.activities.config.rest.BodyPrinterWhenErrorIntercept
 import it.gov.pagopa.payhub.activities.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.payhub.activities.connector.debtposition.config.ApiClientExt;
 import it.gov.pagopa.payhub.activities.exception.common.RestInvokeNotFoundException;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
@@ -16,6 +17,7 @@ import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.test.web.client.ResponseActions;
 import org.springframework.test.web.client.response.MockRestResponseCreators;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestClient;
 
 import java.util.ArrayList;
@@ -107,14 +109,7 @@ public abstract class BaseApiHolderTest {
       .mapToObj(i -> Pair.of("accessToken" + i, "userId" + i))
       .toList();
 
-    accessTokens.forEach(accessToken -> {
-      ResponseActions stub = server.expect(ExpectedCount.once(), anything())
-              .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken.getFirst()));
-        if(expecteUserIdHeader){
-            stub.andExpect(header(ApiClientExt.HEADER_USER_ID, accessToken.getSecond()));
-        }
-      stub.andRespond(MockRestResponseCreators.withNoContent());
-    });
+    configureServerExpectations(authType, authHeader, accessTokens, expecteUserIdHeader);
 
     try (ExecutorService executorService = Executors.newFixedThreadPool(10)) {
       executorService.invokeAll(accessTokens.stream()
@@ -132,6 +127,17 @@ public abstract class BaseApiHolderTest {
     apiUnloader.run();
 
     server.verify();
+  }
+
+  protected void configureServerExpectations(AUTH_TYPE authType, String authHeader, List<Pair<String, String>> accessTokens, boolean expecteUserIdHeader) {
+    accessTokens.forEach(accessToken -> {
+      ResponseActions stub = server.expect(ExpectedCount.once(), anything())
+              .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken.getFirst()));
+      if(expecteUserIdHeader){
+        stub.andExpect(header(ApiClientExt.HEADER_USER_ID, accessToken.getSecond()));
+      }
+      stub.andRespond(MockRestResponseCreators.withNoContent());
+    });
   }
 
   /**
