@@ -47,7 +47,7 @@ class DownloadEmailTemplateClientImplTest {
 
     @BeforeEach
     void setUp() {
-        downloadTemplateFileClient = new DownloadEmailTemplateClientImpl("APPNAME", TEMPLATE_REPO_BASE_URL, restClientBuilder);
+        downloadTemplateFileClient = new DownloadEmailTemplateClientImpl(TEMPLATE_REPO_BASE_URL, restClientBuilder);
 
         // Restore clientRequestFactory to the mock one, as the DownloadEmailTemplateClientImpl constructor overrides it with a custom one.
         RestClient restClient = (RestClient) ReflectionTestUtils.getField(downloadTemplateFileClient, "restClient");

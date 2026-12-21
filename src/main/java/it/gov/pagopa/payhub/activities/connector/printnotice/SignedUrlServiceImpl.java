@@ -1,9 +1,7 @@
 package it.gov.pagopa.payhub.activities.connector.printnotice;
 
-import it.gov.pagopa.payhub.activities.performancelogger.RestInvokePerformanceLogger;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
@@ -17,7 +15,6 @@ public class SignedUrlServiceImpl implements SignedUrlService {
     private final RestClient noRedirectRestClient;
 
     public SignedUrlServiceImpl(
-            @Value("${spring.application.name}") String applicationName,
             RestClient.Builder restClientBuilder
     ) {
         CloseableHttpClient httpClient = HttpClients.custom()
@@ -28,7 +25,6 @@ public class SignedUrlServiceImpl implements SignedUrlService {
 
         this.noRedirectRestClient = restClientBuilder
                 .requestFactory(factory)
-                .requestInterceptors(interceptors -> interceptors.add(new RestInvokePerformanceLogger(applicationName)))
                 .build();
     }
 

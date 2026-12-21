@@ -38,7 +38,7 @@ class SignedUrlServiceImplTest {
 
     @BeforeEach
     void setUp() {
-        signedUrlService = new SignedUrlServiceImpl("APPNAME", restClientBuilder);
+        signedUrlService = new SignedUrlServiceImpl(restClientBuilder);
 
         // Restore clientRequestFactory to the mock one, as the SignedUrlServiceImpl constructor overrides it with a custom one.
         RestClient restClient = (RestClient) ReflectionTestUtils.getField(signedUrlService, "noRedirectRestClient");

@@ -2,7 +2,6 @@ package it.gov.pagopa.payhub.activities.connector.emailtemplates.client;
 
 import it.gov.pagopa.payhub.activities.enums.EmailTemplateName;
 import it.gov.pagopa.payhub.activities.exception.RetryableActivityException;
-import it.gov.pagopa.payhub.activities.performancelogger.RestInvokePerformanceLogger;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -26,7 +25,6 @@ public class DownloadEmailTemplateClientImpl implements DownloadEmailTemplateCli
     private final RestClient restClient;
 
     public DownloadEmailTemplateClientImpl(
-            @Value("${spring.application.name}") String applicationName,
             @Value("${mail.template.repo-base-url}") String templateRepoBaseUrl,
             RestClient.Builder restClientBuilder
     ) {
@@ -36,7 +34,6 @@ public class DownloadEmailTemplateClientImpl implements DownloadEmailTemplateCli
         HttpComponentsClientHttpRequestFactory factory = new HttpComponentsClientHttpRequestFactory(httpClient);
         this.restClient = restClientBuilder
                 .requestFactory(factory)
-                .requestInterceptors(interceptors -> interceptors.add(new RestInvokePerformanceLogger(applicationName)))
                 .build();
         this.templateRepoBaseUrl = templateRepoBaseUrl;
     }
