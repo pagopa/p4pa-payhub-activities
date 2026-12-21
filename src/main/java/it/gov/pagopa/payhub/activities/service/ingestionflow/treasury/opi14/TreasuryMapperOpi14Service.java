@@ -2,8 +2,8 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.opi14;
 
 import it.gov.pagopa.payhub.activities.enums.TreasuryOperationEnum;
 import it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.TreasuryMapperService;
-import it.gov.pagopa.payhub.activities.util.TreasuryUtils;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.TreasuryUtils;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.payhub.activities.xsd.treasury.opi14.FlussoGiornaleDiCassa;
 import it.gov.pagopa.payhub.activities.xsd.treasury.opi14.InformazioniContoEvidenza;
 import it.gov.pagopa.pu.classification.dto.generated.Treasury;

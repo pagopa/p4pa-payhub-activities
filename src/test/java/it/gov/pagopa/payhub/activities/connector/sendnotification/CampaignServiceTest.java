@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.connector.sendnotification;
 
 import it.gov.pagopa.payhub.activities.connector.auth.AuthnService;
 import it.gov.pagopa.payhub.activities.connector.sendnotification.client.CampaignClient;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -40,7 +40,7 @@ class CampaignServiceTest {
     void whenFindLatestFullRecalculationDateThenOk() {
         //GIVEN
         String accessToken = "accessToken";
-        OffsetDateTime expectedLatestFullRecalculationDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime expectedLatestFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
 
         when(authnServiceMock.getAccessToken())
                 .thenReturn(accessToken);
@@ -56,7 +56,7 @@ class CampaignServiceTest {
     void whenFindFirstCampaignStartDateThenOk() {
         //GIVEN
         String accessToken = "accessToken";
-        OffsetDateTime expectedFindFirstCampaignStartDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime expectedFindFirstCampaignStartDate = OffsetDateTime.now(Constants.ZONEID);
 
         when(authnServiceMock.getAccessToken())
                 .thenReturn(accessToken);
@@ -83,7 +83,7 @@ class CampaignServiceTest {
                 )
         ).thenReturn(expectedCampaignIds);
         //WHEN
-        List<String> actualCampaignIds = campaignService.findIdsOfUpdatedCampaignsByNotificationUpdateDate(OffsetDateTime.now(Utilities.ZONEID));
+        List<String> actualCampaignIds = campaignService.findIdsOfUpdatedCampaignsByNotificationUpdateDate(OffsetDateTime.now(Constants.ZONEID));
         //THEN
         Assertions.assertEquals(expectedCampaignIds, actualCampaignIds);
     }
@@ -105,7 +105,7 @@ class CampaignServiceTest {
     void whenAlignCampaignThenOk() {
         String accessToken = "accessToken";
         String campaignId = "campaignId";
-        OffsetDateTime countersRecalculationDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime countersRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
 
         when(authnServiceMock.getAccessToken()).thenReturn(accessToken);
         Mockito.doNothing().when(campaignClientMock).alignCampaign(campaignId, countersRecalculationDate, accessToken);

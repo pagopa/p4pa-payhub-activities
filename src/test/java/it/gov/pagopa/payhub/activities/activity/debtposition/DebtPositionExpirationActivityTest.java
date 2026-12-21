@@ -11,7 +11,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 
-import static it.gov.pagopa.payhub.activities.util.TestUtils.LOCALDATE;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.LOCALDATE;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 @ExtendWith(MockitoExtension.class)

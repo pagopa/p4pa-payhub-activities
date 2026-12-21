@@ -5,16 +5,14 @@ import it.gov.pagopa.payhub.activities.exception.exportflow.ExportFileNotFoundEx
 import it.gov.pagopa.payhub.activities.exception.exportflow.InvalidExportStatusException;
 import it.gov.pagopa.payhub.activities.service.files.CsvService;
 import it.gov.pagopa.payhub.activities.service.files.FileArchiverService;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.pu.processexecutions.dto.generated.ExportFileStatus;
-import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 
-@Slf4j
 public abstract class BaseExportFileService<E,F,D,C> {
 
     private final CsvService csvService;

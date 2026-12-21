@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.activity.sendnotification.campaign;
 
 import it.gov.pagopa.payhub.activities.connector.sendnotification.CampaignService;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -37,7 +37,7 @@ class FetchUpdatedSendCampaignsActivityTest {
     void givenLatestFullRecalculationDateWhenFetchIdsForUpdatedSendCampaignsThenReturnFilteredId() {
         //GIVEN
         List<String> expectedCampaignIds = List.of("campaignId1", "campaignId2");
-        OffsetDateTime latestFullRecalculationDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime latestFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
         when(campaignServiceMock.findIdsOfUpdatedCampaignsByNotificationUpdateDate(latestFullRecalculationDate)).thenReturn(expectedCampaignIds);
         //WHEN
         List<String> actualCampaignIds = fetchUpdatedSendCampaignsActivity.fetchIdsForUpdatedSendCampaigns(latestFullRecalculationDate);

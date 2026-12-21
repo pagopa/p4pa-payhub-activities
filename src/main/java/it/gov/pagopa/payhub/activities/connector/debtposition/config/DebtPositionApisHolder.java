@@ -4,13 +4,11 @@ import it.gov.pagopa.payhub.activities.config.rest.HttpClientErrorJsonBodyHandle
 import it.gov.pagopa.payhub.activities.connector.debtposition.mapper.DebtPositionErrorDTOMapper;
 import it.gov.pagopa.pu.debtpositions.client.generated.*;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionErrorDTO;
-import it.gov.pagopa.pu.debtpositions.generated.BaseApi;
 import jakarta.annotation.PreDestroy;
 import org.apache.commons.lang3.tuple.Pair;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Lazy
@@ -43,19 +41,16 @@ public class DebtPositionApisHolder {
 
     public DebtPositionApisHolder(
         DebtPositionApiClientConfig clientConfig,
-        RestTemplateBuilder restTemplateBuilder,
+        RestClient.Builder restClientBuilder,
         JsonMapper jsonMapper
     ) {
-        RestTemplate restTemplate = restTemplateBuilder.build();
-        ApiClientExt apiClient = new ApiClientExt(restTemplate);
+        RestClient restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "DEBT-POSITIONS",
+                        DebtPositionErrorDTO.class, DebtPositionErrorDTOMapper::map)
+        );
+        ApiClientExt apiClient = new ApiClientExt(restClient);
         apiClient.setBasePath(clientConfig.getBaseUrl());
         apiClient.setBearerToken(() -> authContextHolder.get().getKey());
         apiClient.setUserIdSupplier(() -> authContextHolder.get().getValue());
-        apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-        apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-        restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "DEBT-POSITIONS", clientConfig.isPrintBodyWhenError(),
-                DebtPositionErrorDTO.class, DebtPositionErrorDTOMapper::map)
-        );
 
         this.debtPositionSearchControllerApi = new DebtPositionSearchControllerApi(apiClient);
         this.debtPositionEntityControllerApi = new DebtPositionEntityControllerApi(apiClient);
@@ -173,7 +168,7 @@ public class DebtPositionApisHolder {
         return getApi(accessToken, null, debtPositionIdViewSearchControllerApi);
     }
 
-    private <T extends BaseApi> T getApi(String accessToken, String mappedExternalUserId, T api) {
+    private <T> T getApi(String accessToken, String mappedExternalUserId, T api) {
         authContextHolder.set(Pair.of(accessToken, mappedExternalUserId));
         return api;
     }

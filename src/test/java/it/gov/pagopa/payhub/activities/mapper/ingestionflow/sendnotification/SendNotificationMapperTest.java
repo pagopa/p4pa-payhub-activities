@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.mapper.ingestionflow.sendnotification;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.sendnotification.SendNotificationIngestionFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import it.gov.pagopa.pu.sendnotification.dto.generated.CreateNotificationRequest;
 import org.apache.commons.collections4.MultiValuedMap;
 import org.apache.commons.collections4.multimap.ArrayListValuedHashMap;
@@ -18,7 +18,7 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Objects;
 
-import static it.gov.pagopa.payhub.activities.util.faker.SendNotificationFaker.buildSendNotificationIngestionFlowFileDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.SendNotificationFaker.buildSendNotificationIngestionFlowFileDTO;
 
 @ExtendWith(MockitoExtension.class)
 class SendNotificationMapperTest {

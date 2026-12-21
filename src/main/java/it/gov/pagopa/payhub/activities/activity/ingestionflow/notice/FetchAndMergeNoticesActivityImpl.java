@@ -7,7 +7,7 @@ import it.gov.pagopa.payhub.activities.connector.printnotice.SignedUrlService;
 import it.gov.pagopa.payhub.activities.exception.ingestionflow.IngestionFlowFileNotFoundException;
 import it.gov.pagopa.payhub.activities.service.files.FileArchiverService;
 import it.gov.pagopa.payhub.activities.service.files.ZipFileService;
-import it.gov.pagopa.payhub.activities.util.FileShareUtils;
+import it.gov.pagopa.payhub.activities.utils.FileShareUtils;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.SignedUrlResultDTO;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
 import lombok.extern.slf4j.Slf4j;

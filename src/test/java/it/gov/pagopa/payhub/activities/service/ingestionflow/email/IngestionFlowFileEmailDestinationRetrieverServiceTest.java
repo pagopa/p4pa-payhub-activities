@@ -2,9 +2,9 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow.email;
 
 import it.gov.pagopa.payhub.activities.connector.auth.AuthzService;
 import it.gov.pagopa.payhub.activities.connector.organization.OrganizationService;
-import it.gov.pagopa.payhub.activities.util.faker.IngestionFlowFileFaker;
-import it.gov.pagopa.payhub.activities.util.faker.OrganizationFaker;
-import it.gov.pagopa.payhub.activities.util.faker.UserInfoFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.IngestionFlowFileFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.OrganizationFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.UserInfoFaker;
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;

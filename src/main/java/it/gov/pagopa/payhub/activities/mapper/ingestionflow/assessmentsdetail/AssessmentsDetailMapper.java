@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.mapper.ingestionflow.assessmentsdetail;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.assessments.AssessmentsIngestionFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
 import it.gov.pagopa.pu.classification.dto.generated.AssessmentsDetailRequestBody;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDTO;
 import org.springframework.beans.factory.annotation.Value;

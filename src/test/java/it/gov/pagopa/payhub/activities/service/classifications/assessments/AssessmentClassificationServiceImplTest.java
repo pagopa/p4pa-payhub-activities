@@ -6,7 +6,7 @@ import it.gov.pagopa.payhub.activities.connector.classification.ClassificationSe
 import it.gov.pagopa.payhub.activities.dto.assessments.AssessmentEventDTO;
 import it.gov.pagopa.payhub.activities.dto.assessments.AssessmentsClassificationSemanticKeyDTO;
 import it.gov.pagopa.payhub.activities.mapper.ingestionflow.assessmentsclassification.Assessments2AssessmentEventMapper;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.classification.dto.generated.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -64,9 +64,9 @@ class AssessmentClassificationServiceImplTest {
 					IUD
 			);
 
-	private static final OffsetDateTime EXPECTED_DATE_TREASURY = LocalDate.of(2025, 3, 1).atStartOfDay(Utilities.ZONEID).toOffsetDateTime();
-	private static final OffsetDateTime EXPECTED_DATE_REPORTING = LocalDate.of(2025, 2, 1).atStartOfDay(Utilities.ZONEID).toOffsetDateTime();
-	private static final OffsetDateTime EXPECTED_DATE_RECEIPT = LocalDate.of(2025, 1, 1).atStartOfDay(Utilities.ZONEID).toOffsetDateTime();
+	private static final OffsetDateTime EXPECTED_DATE_TREASURY = LocalDate.of(2025, 3, 1).atStartOfDay(Constants.ZONEID).toOffsetDateTime();
+	private static final OffsetDateTime EXPECTED_DATE_REPORTING = LocalDate.of(2025, 2, 1).atStartOfDay(Constants.ZONEID).toOffsetDateTime();
+	private static final OffsetDateTime EXPECTED_DATE_RECEIPT = LocalDate.of(2025, 1, 1).atStartOfDay(Constants.ZONEID).toOffsetDateTime();
 
 	@BeforeAll
 	static void setup() {

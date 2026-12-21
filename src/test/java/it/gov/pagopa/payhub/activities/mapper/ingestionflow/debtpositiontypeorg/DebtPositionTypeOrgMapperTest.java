@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.mapper.ingestionflow.debtpositiontypeorg
 
 import it.gov.pagopa.payhub.activities.connector.organization.OrgSilServiceService;
 import it.gov.pagopa.payhub.activities.dto.ingestion.debtpositiontypeorg.DebtPositionTypeOrgIngestionFlowFileDTO;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilService;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceType;
 import org.junit.jupiter.api.Assertions;
@@ -15,7 +15,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 
 import java.util.Collections;
 
-import static it.gov.pagopa.payhub.activities.util.TestUtils.checkNotNullFields;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.checkNotNullFields;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)

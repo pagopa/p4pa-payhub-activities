@@ -1,7 +1,5 @@
 package it.gov.pagopa.payhub.activities.activity.ingestionflow.debtposition;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.temporal.api.enums.v1.WorkflowExecutionStatus;
 import it.gov.pagopa.payhub.activities.config.json.JsonConfig;
 import it.gov.pagopa.payhub.activities.connector.debtposition.DebtPositionService;
@@ -27,13 +25,14 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.client.RestClientException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static it.gov.pagopa.payhub.activities.util.faker.DebtPositionFaker.buildDebtPositionDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.DebtPositionFaker.buildDebtPositionDTO;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.*;
@@ -57,7 +56,7 @@ class SynchronizeIngestedDebtPositionActivityTest {
     @Mock
     private IngestionFlowFileService ingestionFlowFileServiceMock;
 
-    private final ObjectMapper objectMapper = new JsonConfig().objectMapper();
+    private final ObjectMapper objectMapper = new JsonConfig().objectMapperJackson3();
 
     private static final Integer PAGE_SIZE = 2;
     private static final List<String> DEFAULT_ORDERING = List.of("debtPositionId,asc");
@@ -234,7 +233,7 @@ class SynchronizeIngestedDebtPositionActivityTest {
     }
 
     @Test
-    void testSynchronizeIngestedDebtPositionWithErrorsOnResult() throws JsonProcessingException {
+    void testSynchronizeIngestedDebtPositionWithErrorsOnResult() {
         Long ingestionFlowFileId = 1L;
         DebtPositionDTO debtPosition1 = buildDebtPositionDTO();
         DebtPositionDTO debtPosition2 = buildDebtPositionDTO();

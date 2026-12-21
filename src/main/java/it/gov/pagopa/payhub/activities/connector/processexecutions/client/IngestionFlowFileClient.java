@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.connector.processexecutions.client;
 import it.gov.pagopa.payhub.activities.connector.processexecutions.config.ProcessExecutionsApisHolder;
 import it.gov.pagopa.payhub.activities.dto.ingestion.IngestionFlowFileResult;
 import it.gov.pagopa.payhub.activities.exception.common.RestInvokeNotFoundException;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile.IngestionFlowFileTypeEnum;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFileStatus;
@@ -63,7 +63,7 @@ public class IngestionFlowFileClient {
     public PagedModelIngestionFlowFile findByOrganizationIDFlowTypeCreateDate(Long organizationId, IngestionFlowFileTypeEnum flowFileType, OffsetDateTime creationDateFrom, String accessToken) {
         LocalDateTime creationDateFromLocalDateTime = null;
         if (creationDateFrom != null) {
-            creationDateFromLocalDateTime = creationDateFrom.atZoneSameInstant(Utilities.ZONEID).toLocalDateTime();
+            creationDateFromLocalDateTime = creationDateFrom.atZoneSameInstant(Constants.ZONEID).toLocalDateTime();
         }
         return processExecutionsApisHolder.getIngestionFlowFileSearchControllerApi(accessToken)
                 .crudIngestionFlowFilesFindByOrganizationIDFlowTypeCreateDate(organizationId, List.of(flowFileType.getValue()), creationDateFromLocalDateTime, null, null, null, null, null, null, null);

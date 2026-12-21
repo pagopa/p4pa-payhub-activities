@@ -15,11 +15,11 @@ import tools.jackson.databind.node.NullNode;
 import java.util.Collections;
 import java.util.Objects;
 
-import static it.gov.pagopa.payhub.activities.util.TestUtils.checkNotNullFields;
-import static it.gov.pagopa.payhub.activities.util.TestUtils.reflectionEqualsByName;
-import static it.gov.pagopa.payhub.activities.util.faker.InstallmentIngestionFlowFileDTOFaker.buildInstallmentIngestionFlowFileDTO;
-import static it.gov.pagopa.payhub.activities.util.faker.InstallmentIngestionFlowFileDTOFaker.buildTransferFake;
-import static it.gov.pagopa.payhub.activities.util.faker.InstallmentSynchronizeDTOFaker.buildInstallmentSynchronizeDTO;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.checkNotNullFields;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.reflectionEqualsByName;
+import static it.gov.pagopa.payhub.activities.utils.faker.InstallmentIngestionFlowFileDTOFaker.buildInstallmentIngestionFlowFileDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.InstallmentIngestionFlowFileDTOFaker.buildTransferFake;
+import static it.gov.pagopa.payhub.activities.utils.faker.InstallmentSynchronizeDTOFaker.buildInstallmentSynchronizeDTO;
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(MockitoExtension.class)

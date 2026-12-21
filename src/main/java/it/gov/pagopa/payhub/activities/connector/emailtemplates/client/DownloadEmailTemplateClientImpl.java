@@ -2,7 +2,6 @@ package it.gov.pagopa.payhub.activities.connector.emailtemplates.client;
 
 import it.gov.pagopa.payhub.activities.enums.EmailTemplateName;
 import it.gov.pagopa.payhub.activities.exception.RetryableActivityException;
-import it.gov.pagopa.payhub.activities.performancelogger.RestInvokePerformanceLogger;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -12,10 +11,9 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 
-import java.util.List;
 import java.util.Optional;
 
 @Slf4j
@@ -24,18 +22,19 @@ import java.util.Optional;
 public class DownloadEmailTemplateClientImpl implements DownloadEmailTemplateClient {
 
     private final String templateRepoBaseUrl;
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
 
     public DownloadEmailTemplateClientImpl(
-            @Value("${spring.application.name}") String applicationName,
-            @Value("${mail.template.repo-base-url}") String templateRepoBaseUrl
+            @Value("${mail.template.repo-base-url}") String templateRepoBaseUrl,
+            RestClient.Builder restClientBuilder
     ) {
         CloseableHttpClient httpClient = HttpClients.custom()
                 .disableRedirectHandling()
                 .build();
         HttpComponentsClientHttpRequestFactory factory = new HttpComponentsClientHttpRequestFactory(httpClient);
-        this.restTemplate = new RestTemplate(factory);
-        restTemplate.setInterceptors(List.of(new RestInvokePerformanceLogger(applicationName)));
+        this.restClient = restClientBuilder
+                .requestFactory(factory)
+                .build();
         this.templateRepoBaseUrl = templateRepoBaseUrl;
     }
 
@@ -46,7 +45,7 @@ public class DownloadEmailTemplateClientImpl implements DownloadEmailTemplateCli
         }
         String templateFileUrl = buildTemplateFileRepoUrl(brokerExternalId, templateName, relativeFilePath);
         try {
-            return Optional.ofNullable(restTemplate.getForEntity(templateFileUrl, byte[].class).getBody());
+            return Optional.ofNullable(restClient.get().uri(templateFileUrl).retrieve().body(byte[].class));
         } catch (HttpClientErrorException.NotFound e) {
             log.info("Template {} not found in repo {}: {}", templateName, templateFileUrl, e.getMessage());
             return Optional.empty();

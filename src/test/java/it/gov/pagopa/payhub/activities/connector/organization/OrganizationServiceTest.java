@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.connector.organization;
 import it.gov.pagopa.payhub.activities.connector.auth.AuthnService;
 import it.gov.pagopa.payhub.activities.connector.organization.client.OrganizationEntityClient;
 import it.gov.pagopa.payhub.activities.connector.organization.client.OrganizationSearchClient;
-import it.gov.pagopa.payhub.activities.util.faker.OrganizationFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.OrganizationFaker;
 import it.gov.pagopa.pu.organization.dto.generated.CollectionModelOrganization;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.organization.dto.generated.OrganizationCreateDTO;

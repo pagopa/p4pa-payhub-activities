@@ -7,15 +7,15 @@ import org.springframework.boot.gradle.tasks.bundling.BootJar
 
 plugins {
     java
-    id("org.springframework.boot") version "4.1.2"
+    id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
-    id("org.sonarqube") version "7.5.0.8588"
+    id("org.sonarqube") version "7.6.0.18749"
     `java-library`
     `maven-publish`
     jacoco
     id("com.intershop.gradle.jaxb") version "9.0.0"
-    id("org.openapi.generator") version "7.27.0"
-    id("com.github.jk1.dependency-license-report") version "3.1.5"
+    id("org.openapi.generator") version "7.28.0"
+    id("com.github.jk1.dependency-license-report") version "3.1.6"
 }
 
 group = "it.gov.pagopa.payhub"
@@ -59,32 +59,25 @@ repositories {
 
 apply(plugin = "maven-publish")
 
-val commonsCompressVersion = "1.28.0"
-val commonsLang3Version = "3.21.0"
 val commonsTextVersion = "1.15.0"
 val activationVersion = "2.1.4"
-val jaxbVersion = "4.0.9"
-val jaxbApiVersion = "4.0.5"
+val jaxbVersion = "4.0.10"
+val jaxbApiVersion = "4.0.6"
 val jsoupVersion = "1.24.1"
 val openApiToolsVersion = "0.2.13"
-val temporalVersion = "1.40.0"
-val protobufJavaVersion = "4.36.2"
-val grpcBomVersion = "1.85.1"
+val temporalVersion = "1.42.0"
+val protobufJavaVersion = "4.37.0"
+val grpcBomVersion = "1.86.0"
 val guavaVersion = "33.8.0-jre"
 val openCsvVersion = "5.12.0"
 val mapStructVersion = "1.6.3"
 val podamVersion = "8.0.2.RELEASE"
-val httpClientVersion = "5.6.5"
-val httpCoreVersion = "5.4.4"
-val commonsBeanUtilsVersion = "1.11.0"
-val apachePoiVersion = "6.0.0"
+val httpClientVersion = "5.6.6"
+val httpCoreVersion = "5.5.1"
+val apachePoiVersion = "6.0.1"
 val apachePoiOoxmlSchemaVersion = "4.1.2"
 val jaxbXewPluginVersion = "2.1"
 val jaxbPluginVersion = "4.0.16"
-val jackson2DataTypeVersion = "2.22.4"
-
-// CVE Security dependencies
-val jackson2DatabindVersion = "2.22.3"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -92,11 +85,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-aspectj")
     implementation("org.springframework.boot:spring-boot-micrometer-tracing")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jackson2DataTypeVersion")
-    implementation("org.apache.commons:commons-compress:$commonsCompressVersion")
-    implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
     implementation("org.apache.commons:commons-text:$commonsTextVersion")
-    implementation("commons-beanutils:commons-beanutils:$commonsBeanUtilsVersion")
     implementation("org.mapstruct:mapstruct:$mapStructVersion")
     implementation("org.apache.httpcomponents.client5:httpclient5:$httpClientVersion")
     implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
@@ -125,7 +114,6 @@ dependencies {
     implementation("org.apache.poi:poi-ooxml:$apachePoiVersion")
     implementation("org.apache.poi:poi-ooxml-schemas:$apachePoiOoxmlSchemaVersion")
 
-
     //jaxb
     implementation("com.sun.xml.bind:jaxb-xjc:$jaxbVersion")
     implementation("com.sun.xml.bind:jaxb-jxc:$jaxbVersion")
@@ -133,9 +121,6 @@ dependencies {
     implementation("jakarta.xml.bind:jakarta.xml.bind-api:$jaxbApiVersion")
     implementation("jakarta.activation:jakarta.activation-api:$activationVersion")
     runtimeOnly("org.glassfish.jaxb:jaxb-runtime:$jaxbVersion")
-
-    // CVE Security dependencies// CVE Security dependencies
-    implementation("com.fasterxml.jackson.core:jackson-databind:${jackson2DatabindVersion}")
 
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
@@ -377,7 +362,7 @@ tasks.register<GenerateTask>("openApiGenerateWORKFLOWHUB") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }
 
 tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
@@ -410,7 +395,7 @@ tasks.register<GenerateTask>("openApiGenerateP4PAAUTH") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -445,7 +430,7 @@ tasks.register<GenerateTask>("openApiGenerateIONOTIFICATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -480,7 +465,7 @@ tasks.register<GenerateTask>("openApiGenerateORGANIZATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -528,7 +513,7 @@ tasks.register<GenerateTask>("openApiGenerateDEBTPOSITIONS") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -571,7 +556,7 @@ tasks.register<GenerateTask>("openApiGenerateCLASSIFICATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -612,7 +597,7 @@ tasks.register<GenerateTask>("openApiGeneratePAGOPAPAYMENTS") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -656,7 +641,7 @@ tasks.register<GenerateTask>("openApiGeneratePROCESSEXECUTIONS") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -691,7 +676,7 @@ tasks.register<GenerateTask>("openApiGenerateP4PASENDNOTIFICATION") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 
     workerIsolation.set("process")
 }
@@ -730,5 +715,5 @@ tasks.register<GenerateTask>("openApiGeneratePUSIL") {
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }

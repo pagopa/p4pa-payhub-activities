@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.connector.debtposition.mapper;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionErrorDTO;
 import it.gov.pagopa.payhub.activities.config.rest.PuErrorDTO;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

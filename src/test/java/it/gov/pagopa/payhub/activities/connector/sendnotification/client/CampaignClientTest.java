@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.connector.sendnotification.client;
 
 import it.gov.pagopa.payhub.activities.connector.sendnotification.config.SendApisHolder;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.sendnotification.client.generated.CampaignApi;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -53,7 +53,7 @@ class CampaignClientTest {
     void whenAlignCampaignThenInvokeWithAccessToken() {
         String accessToken = "accessToken";
         String campaignId = "campaignId";
-        OffsetDateTime countersRecalculationDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime countersRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
 
         when(sendApisHolderMock.getCampaignApi(accessToken)).thenReturn(campaignApiMock);
         Mockito.doNothing().when(campaignApiMock).alignCampaign(campaignId, countersRecalculationDate);
@@ -65,7 +65,7 @@ class CampaignClientTest {
     void whenFindLatestFullRecalculationDateThenInvokeWithAccessToken() {
         //GIVEN
         String accessToken = "accessToken";
-        OffsetDateTime expectedLatestFullRecalculationDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime expectedLatestFullRecalculationDate = OffsetDateTime.now(Constants.ZONEID);
 
         when(sendApisHolderMock.getCampaignApi(accessToken))
                 .thenReturn(campaignApiMock);
@@ -81,7 +81,7 @@ class CampaignClientTest {
     void whenFindFirstCampaignStartDateThenInvokeWithAccessToken() {
         //GIVEN
         String accessToken = "accessToken";
-        OffsetDateTime expectedFirstCampaignStartDate = OffsetDateTime.now(Utilities.ZONEID);
+        OffsetDateTime expectedFirstCampaignStartDate = OffsetDateTime.now(Constants.ZONEID);
 
         when(sendApisHolderMock.getCampaignApi(accessToken))
                 .thenReturn(campaignApiMock);
@@ -104,7 +104,7 @@ class CampaignClientTest {
         when(campaignApiMock.findIdsOfUpdatedCampaignsByNotificationUpdateDate(Mockito.any(OffsetDateTime.class)))
                 .thenReturn(expectedCampaignIds);
         //WHEN
-        List<String> actualCampaignIds = campaignClient.findIdsOfUpdatedCampaignsByNotificationUpdateDate(OffsetDateTime.now(Utilities.ZONEID), accessToken);
+        List<String> actualCampaignIds = campaignClient.findIdsOfUpdatedCampaignsByNotificationUpdateDate(OffsetDateTime.now(Constants.ZONEID), accessToken);
         //THEN
         Assertions.assertEquals(expectedCampaignIds, actualCampaignIds);
     }

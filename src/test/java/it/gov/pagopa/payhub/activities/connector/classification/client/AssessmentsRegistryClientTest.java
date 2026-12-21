@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.connector.classification.client;
 
 import it.gov.pagopa.payhub.activities.connector.classification.config.ClassificationApisHolder;
 import it.gov.pagopa.payhub.activities.dto.assessments.AssessmentsRegistrySemanticKey;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import it.gov.pagopa.pu.classification.client.generated.AssessmentsRegistryApi;
 import it.gov.pagopa.pu.classification.client.generated.AssessmentsRegistrySearchControllerApi;
 import it.gov.pagopa.pu.classification.dto.generated.AssessmentsRegistry;

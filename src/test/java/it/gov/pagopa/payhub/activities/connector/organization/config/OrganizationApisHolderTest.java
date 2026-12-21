@@ -4,55 +4,42 @@ import it.gov.pagopa.payhub.activities.config.json.JsonConfig;
 import it.gov.pagopa.payhub.activities.connector.BaseApiHolderTest;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceType;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
-
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class OrganizationApisHolderTest extends BaseApiHolderTest {
-    @Mock
-    private RestTemplateBuilder restTemplateBuilderMock;
 
     private OrganizationApisHolder apisHolder;
     private OrganizationApiClientConfig apiClientConfig;
 
     @BeforeEach
     void setUp() {
-        when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-        when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
         apiClientConfig = OrganizationApiClientConfig.builder()
                 .baseUrl("http://example.com")
                 .maxAttempts(3)
+                .printBodyWhenError(true)
                 .build();
-        apisHolder = new OrganizationApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+        apisHolder = new OrganizationApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-        verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getOrganizationApi(null));
-    }
-
-    @AfterEach
-    void verifyNoMoreInteractions() {
-        Mockito.verifyNoMoreInteractions(
-                restTemplateBuilderMock,
-                restTemplateMock
-        );
+        verifyApplicationNameConfiguration(apisHolder.getOrganizationApi(null));
     }
 
     @Test
     void testRetryConfiguration() {
         assertRetry(apiClientConfig,
                 accessToken -> apisHolder.getBrokerConfigurationApi(accessToken)
-                        .getBrokerEmailServerConfig(1L),
-                new ParameterizedTypeReference<>() {}
+                        .getBrokerEmailServerConfig(1L)
+        );
+    }
+
+    @Test
+    void testClientErrorHandling() {
+        assertClientErrorTranscodedWithoutRetry(
+                accessToken -> apisHolder.getBrokerConfigurationApi(accessToken)
+                        .getBrokerEmailServerConfig(1L)
         );
     }
 
@@ -61,7 +48,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getOrganizationSearchControllerApi(accessToken)
                         .crudOrganizationsFindByIpaCode("ORGIPACODE"),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 
@@ -70,7 +56,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
             accessToken -> apisHolder.getBrokerEntityControllerApi(accessToken)
                 .crudGetBrokers(0, 2_000, null),
-            new ParameterizedTypeReference<>() {},
             apisHolder::unload);
 	}
 
@@ -79,7 +64,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
             accessToken -> apisHolder.getOrganizationSilServiceApi(accessToken)
                 .createOrUpdateOrgSilService(new OrgSilServiceDTO()),
-            new ParameterizedTypeReference<>() {},
             apisHolder::unload);
 	}
 
@@ -88,7 +72,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
             accessToken -> apisHolder.getOrgSilServiceSearchControllerApi(accessToken)
                 .crudOrgSilServicesFindAllByOrganizationIdAndServiceType(1L, OrgSilServiceType.ACTUALIZATION),
-            new ParameterizedTypeReference<>() {},
             apisHolder::unload);
 	}
 
@@ -97,7 +80,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getTaxonomyApi(accessToken)
                         .syncTaxonomies(),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 
@@ -106,7 +88,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getBrokerSearchControllerApi(accessToken)
                         .crudBrokersFindByBrokeredOrganizationId("ORGID"),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 
@@ -115,7 +96,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getOrganizationEntityControllerApi(accessToken)
                         .crudGetOrganization("ORGID"),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 
@@ -124,7 +104,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getBrokerConfigurationEntityControllerApi(accessToken)
                         .crudGetBrokerconfiguration("BROKER_ID"),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 
@@ -133,7 +112,6 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
         assertAuthenticationShouldBeSetInThreadSafeMode(
                 accessToken -> apisHolder.getBrokerConfigurationApi(accessToken)
                         .getBrokerEmailServerConfig(1L),
-                new ParameterizedTypeReference<>() {},
                 apisHolder::unload);
     }
 }

@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.opi171;
 
 import it.gov.pagopa.payhub.activities.dto.ingestion.treasury.TreasuryErrorDTO;
 import it.gov.pagopa.payhub.activities.service.ingestionflow.treasury.TreasuryValidatorService;
-import it.gov.pagopa.payhub.activities.util.TreasuryUtils;
+import it.gov.pagopa.payhub.activities.utils.TreasuryUtils;
 import it.gov.pagopa.payhub.activities.xsd.treasury.opi171.FlussoGiornaleDiCassa;
 import java.math.BigInteger;
 import java.util.ArrayList;

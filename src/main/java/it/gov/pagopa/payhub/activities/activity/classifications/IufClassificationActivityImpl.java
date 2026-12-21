@@ -15,7 +15,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import static it.gov.pagopa.payhub.activities.util.TreasuryUtils.UNKNOWN_IUF_PREFIX;
+import static it.gov.pagopa.payhub.activities.utils.TreasuryUtils.UNKNOWN_IUF_PREFIX;
 
 @Slf4j
 @Lazy

@@ -3,22 +3,17 @@ package it.gov.pagopa.payhub.activities.connector.sendnotification.config;
 import it.gov.pagopa.payhub.activities.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.payhub.activities.connector.sendnotification.mapper.SendNotificationErrorDTOMapper;
 import it.gov.pagopa.pu.sendnotification.client.generated.*;
-import it.gov.pagopa.pu.sendnotification.generated.ApiClient;
-import it.gov.pagopa.pu.sendnotification.generated.BaseApi;
 import it.gov.pagopa.pu.sendnotification.dto.generated.SendNotificationErrorDTO;
+import it.gov.pagopa.pu.sendnotification.generated.ApiClient;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Lazy
 @Service
 public class SendApisHolder {
-
-    private final RestTemplate restTemplate;
-    private final SendApiClientConfig clientConfig;
 
     private final SendApi sendApi;
     private final NotificationApi sendNotificationAPI;
@@ -30,16 +25,15 @@ public class SendApisHolder {
 
     public SendApisHolder(
         SendApiClientConfig clientConfig,
-        RestTemplateBuilder restTemplateBuilder,
+        RestClient.Builder restClientBuilder,
         JsonMapper jsonMapper
     ) {
-        this.restTemplate = restTemplateBuilder.build();
-        this.clientConfig = clientConfig;
-        ApiClient apiClient = buildApiClient();
+        RestClient restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SEND-NOTIFICATION",
+                SendNotificationErrorDTO.class, SendNotificationErrorDTOMapper::map));
 
-        restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SEND-NOTIFICATION", clientConfig.isPrintBodyWhenError(),
-                SendNotificationErrorDTO.class, SendNotificationErrorDTOMapper::map)
-        );
+        ApiClient apiClient = new ApiClient(restClient);
+        apiClient.setBasePath(clientConfig.getBaseUrl());
+        apiClient.setBearerToken(bearerTokenHolder::get);
 
         this.sendApi = new SendApi(apiClient);
         this.sendNotificationAPI = new NotificationApi(apiClient);
@@ -78,17 +72,9 @@ public class SendApisHolder {
         return getApi(accessToken, paymentsApi);
     }
 
-    private <T extends BaseApi> T getApi(String accessToken, T api) {
+    private <T> T getApi(String accessToken, T api) {
         bearerTokenHolder.set(accessToken);
         return api;
     }
 
-    private ApiClient buildApiClient() {
-        ApiClient apiClient = new ApiClient(restTemplate);
-        apiClient.setBasePath(clientConfig.getBaseUrl());
-        apiClient.setBearerToken(bearerTokenHolder::get);
-        apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-        apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-        return apiClient;
-    }
 }

@@ -1,6 +1,6 @@
 package it.gov.pagopa.payhub.activities.mapper.ingestionflow.assessmentsclassification;
 
-import it.gov.pagopa.payhub.activities.util.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
 import it.gov.pagopa.pu.classification.dto.generated.Assessments;
 import it.gov.pagopa.pu.classification.dto.generated.AssessmentsDetail;
 import org.junit.jupiter.api.Assertions;
@@ -12,7 +12,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 
 import java.util.List;
 
-import static it.gov.pagopa.payhub.activities.util.TestUtils.checkNotNullFields;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.checkNotNullFields;
 
 @ExtendWith(MockitoExtension.class)
 class Assessments2AssessmentEventMapperTest {

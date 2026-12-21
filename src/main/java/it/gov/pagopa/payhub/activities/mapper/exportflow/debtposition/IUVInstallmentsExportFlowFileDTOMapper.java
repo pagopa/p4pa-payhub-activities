@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import static it.gov.pagopa.payhub.activities.util.Utilities.longCentsToBigDecimalEuro;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.longCentsToBigDecimalEuro;
 
 @Lazy
 @Service

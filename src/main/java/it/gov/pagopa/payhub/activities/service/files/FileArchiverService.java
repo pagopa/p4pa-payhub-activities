@@ -1,7 +1,7 @@
 package it.gov.pagopa.payhub.activities.service.files;
 
-import it.gov.pagopa.payhub.activities.util.AESUtils;
-import it.gov.pagopa.payhub.activities.util.FileShareUtils;
+import it.gov.pagopa.payhub.activities.utils.AESUtils;
+import it.gov.pagopa.payhub.activities.utils.FileShareUtils;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;

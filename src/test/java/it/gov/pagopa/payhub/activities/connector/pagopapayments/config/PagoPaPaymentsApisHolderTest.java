@@ -3,58 +3,37 @@ package it.gov.pagopa.payhub.activities.connector.pagopapayments.config;
 import it.gov.pagopa.payhub.activities.config.json.JsonConfig;
 import it.gov.pagopa.payhub.activities.connector.BaseApiHolderTest;
 import it.gov.pagopa.pu.pagopapayments.dto.generated.NoticeRequestMassiveDTO;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
 
 import java.time.OffsetDateTime;
 
-import static it.gov.pagopa.payhub.activities.util.faker.DebtPositionFaker.buildDebtPositionDTO;
-import static org.mockito.Mockito.when;
-
+import static it.gov.pagopa.payhub.activities.utils.faker.DebtPositionFaker.buildDebtPositionDTO;
 @ExtendWith(MockitoExtension.class)
 class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
-	@Mock
-	private RestTemplateBuilder restTemplateBuilderMock;
 
 	private PagoPaPaymentsApisHolder apisHolder;
 	private PagoPaPaymentsApiClientConfig apiClientConfig;
 
 	@BeforeEach
 	void init() {
-		when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-		when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
 		apiClientConfig = PagoPaPaymentsApiClientConfig.builder()
 				.baseUrl("http://example.com")
 				.maxAttempts(3)
+				.printBodyWhenError(true)
 				.build();
-		apisHolder = new PagoPaPaymentsApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+		apisHolder = new PagoPaPaymentsApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-		verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getAcaApi(null));
-	}
-
-	@AfterEach
-	void verifyNoMoreInteractions() {
-		Mockito.verifyNoMoreInteractions(
-			restTemplateBuilderMock,
-			restTemplateMock
-		);
+		verifyApplicationNameConfiguration(apisHolder.getAcaApi(null));
 	}
 
 	@Test
 	void testRetryConfiguration() {
 		assertRetry(apiClientConfig,
 				accessToken -> apisHolder.getPrintPaymentNoticeApi(accessToken)
-						.generateMassive(new NoticeRequestMassiveDTO()),
-				new ParameterizedTypeReference<>() {}
+						.generateMassive(new NoticeRequestMassiveDTO())
 		);
 	}
 
@@ -64,9 +43,8 @@ class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
 			accessToken -> {
 				apisHolder.getAcaApi(accessToken)
 					.syncAca("IUD", buildDebtPositionDTO(), Boolean.FALSE);
-				return voidMock;
+				return null;
 			},
-			new ParameterizedTypeReference<>() {},
 			apisHolder::unload);
 	}
 
@@ -75,7 +53,6 @@ class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
 		assertAuthenticationShouldBeSetInThreadSafeMode(
 			accessToken -> apisHolder.getPaymentsReportingApi(accessToken)
 					.getPaymentsReportingList(1L, OffsetDateTime.now()),
-			new ParameterizedTypeReference<>() {},
 			apisHolder::unload);
 	}
 
@@ -85,9 +62,8 @@ class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
 				accessToken -> {
 					apisHolder.getGpdApi(accessToken)
 							.syncGpd("IUD", buildDebtPositionDTO());
-					return voidMock;
+					return null;
 				},
-				new ParameterizedTypeReference<>() {},
 				apisHolder::unload);
 	}
 
@@ -97,7 +73,6 @@ class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
 				accessToken ->
 					apisHolder.getPrintPaymentNoticeApi(accessToken)
 							.generateMassive(new NoticeRequestMassiveDTO()),
-				new ParameterizedTypeReference<>() {},
 				apisHolder::unload);
 	}
 }

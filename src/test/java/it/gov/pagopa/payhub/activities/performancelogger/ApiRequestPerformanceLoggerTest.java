@@ -1,6 +1,6 @@
 package it.gov.pagopa.payhub.activities.performancelogger;
 
-import it.gov.pagopa.payhub.activities.util.MemoryAppender;
+import it.gov.pagopa.payhub.activities.utils.MemoryAppender;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;

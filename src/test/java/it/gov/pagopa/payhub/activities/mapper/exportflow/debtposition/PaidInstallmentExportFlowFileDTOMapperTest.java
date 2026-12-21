@@ -3,8 +3,8 @@ package it.gov.pagopa.payhub.activities.mapper.exportflow.debtposition;
 import it.gov.pagopa.payhub.activities.dto.exportflow.debtposition.PaidInstallmentExportFlowFileDTO;
 import it.gov.pagopa.payhub.activities.enums.UniqueIdentifierType;
 import it.gov.pagopa.payhub.activities.service.receipt.RtFileHandlerService;
-import it.gov.pagopa.payhub.activities.util.TestUtils;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.TestUtils;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentPaidViewDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PersonEntityType;
 import org.junit.jupiter.api.AfterEach;
@@ -22,7 +22,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static it.gov.pagopa.payhub.activities.util.Utilities.INSTALLMENT_REMITTANCE_INFORMATION_PLACEHOLDER;
+import static it.gov.pagopa.payhub.activities.utils.Utilities.INSTALLMENT_REMITTANCE_INFORMATION_PLACEHOLDER;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)

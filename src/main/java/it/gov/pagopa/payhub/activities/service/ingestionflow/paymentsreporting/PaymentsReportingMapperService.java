@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.service.ingestionflow.paymentsreporting;
 
 import it.gov.digitpa.schemas._2011.pagamenti.FlussoRiversamento;
 import it.gov.pagopa.payhub.activities.dto.classifications.PaymentsReportingTransferDTO;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Constants;
 import it.gov.pagopa.pu.classification.dto.generated.PaymentsReporting;
 import it.gov.pagopa.pu.processexecutions.dto.generated.IngestionFlowFile;
 import org.springframework.context.annotation.Lazy;
@@ -31,8 +31,8 @@ public class PaymentsReportingMapperService {
 	public List<PaymentsReporting> map2PaymentsReportings(FlussoRiversamento ctFlussoRiversamento, IngestionFlowFile ingestionFlowFileDTO) {
 
 		PaymentsReporting.PaymentsReportingBuilder builder = PaymentsReporting.builder()
-			.creationDate(OffsetDateTime.now(Utilities.ZONEID))
-			.updateDate(OffsetDateTime.now(Utilities.ZONEID))
+			.creationDate(OffsetDateTime.now(Constants.ZONEID))
+			.updateDate(OffsetDateTime.now(Constants.ZONEID))
 			.acquiringDate(ingestionFlowFileDTO.getCreationDate().toLocalDate())
 			.organizationId(ingestionFlowFileDTO.getOrganizationId())
 			.ingestionFlowFileId(ingestionFlowFileDTO.getIngestionFlowFileId())

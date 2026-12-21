@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.connector.classification.client;
 
 import it.gov.pagopa.payhub.activities.connector.classification.config.ClassificationApisHolder;
 import it.gov.pagopa.payhub.activities.dto.OffsetDateTimeIntervalFilter;
-import it.gov.pagopa.payhub.activities.util.Utilities;
+import it.gov.pagopa.payhub.activities.utils.Utilities;
 import it.gov.pagopa.pu.classification.dto.generated.ClassificationsEnum;
 import it.gov.pagopa.pu.classification.dto.generated.PagedClassificationView;
 import it.gov.pagopa.pu.classification.dto.generated.PagedFullClassificationView;
@@ -10,7 +10,6 @@ import it.gov.pagopa.pu.processexecutions.dto.generated.ClassificationsExportFil
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +20,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Lazy
-@Slf4j
 @Service
 public class ClassificationsDataExportClient {
     private final ClassificationApisHolder classificationApisHolder;

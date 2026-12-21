@@ -20,8 +20,8 @@ import org.springframework.http.HttpStatus;
 import java.util.Collections;
 import java.util.List;
 
-import static it.gov.pagopa.payhub.activities.util.TestUtils.OFFSETDATETIME;
-import static it.gov.pagopa.payhub.activities.util.faker.SendNotificationFaker.buildSendNotificationDTO;
+import static it.gov.pagopa.payhub.activities.utils.TestUtils.OFFSETDATETIME;
+import static it.gov.pagopa.payhub.activities.utils.faker.SendNotificationFaker.buildSendNotificationDTO;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 

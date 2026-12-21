@@ -3,7 +3,7 @@ package it.gov.pagopa.payhub.activities.connector.classification.client;
 import it.gov.pagopa.payhub.activities.connector.classification.config.ClassificationApisHolder;
 import it.gov.pagopa.payhub.activities.connector.classification.mapper.TreasuryRequestMapper;
 import it.gov.pagopa.payhub.activities.exception.common.RestInvokeNotFoundException;
-import it.gov.pagopa.payhub.activities.util.faker.TreasuryFaker;
+import it.gov.pagopa.payhub.activities.utils.faker.TreasuryFaker;
 import it.gov.pagopa.pu.classification.client.generated.TreasuryEntityControllerApi;
 import it.gov.pagopa.pu.classification.client.generated.TreasuryEntityExtendedControllerApi;
 import it.gov.pagopa.pu.classification.client.generated.TreasurySearchControllerApi;

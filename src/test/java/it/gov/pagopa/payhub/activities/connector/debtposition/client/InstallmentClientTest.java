@@ -2,7 +2,7 @@ package it.gov.pagopa.payhub.activities.connector.debtposition.client;
 
 import it.gov.pagopa.payhub.activities.connector.debtposition.config.DebtPositionApisHolder;
 import it.gov.pagopa.payhub.activities.exception.common.RestInvokeNotFoundException;
-import it.gov.pagopa.payhub.activities.util.DebtPositionUtilities;
+import it.gov.pagopa.payhub.activities.utils.DebtPositionUtilities;
 import it.gov.pagopa.pu.debtpositions.client.generated.InstallmentApi;
 import it.gov.pagopa.pu.debtpositions.client.generated.InstallmentNoPiiEntityControllerApi;
 import it.gov.pagopa.pu.debtpositions.client.generated.InstallmentNoPiiSearchControllerApi;
@@ -22,8 +22,8 @@ import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 
-import static it.gov.pagopa.payhub.activities.util.faker.InstallmentFaker.buildCollectionModelInstallmentNoPII;
-import static it.gov.pagopa.payhub.activities.util.faker.InstallmentFaker.buildInstallmentDTO;
+import static it.gov.pagopa.payhub.activities.utils.faker.InstallmentFaker.buildCollectionModelInstallmentNoPII;
+import static it.gov.pagopa.payhub.activities.utils.faker.InstallmentFaker.buildInstallmentDTO;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
